@@ -1,0 +1,48 @@
+{
+  "name": "BMS Engineering Suite",
+  "short_name": "BMS Suite",
+  "description": "BMS/HVAC IO Summary Generator, Zone Allocation, Controller Selection, Excel & PDF Reports",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#060b18",
+  "theme_color": "#00d4ff",
+  "orientation": "any",
+  "categories": ["utilities", "productivity", "engineering"],
+  "lang": "en",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' fill='%23060b18'/%3E%3Crect x='16' y='16' width='160' height='160' rx='24' fill='%230d1628' stroke='%2300d4ff' stroke-width='4'/%3E%3Ctext x='96' y='110' font-family='monospace' font-weight='bold' font-size='68' text-anchor='middle' fill='%2300d4ff'%3E%E2%9A%A1%3C/text%3E%3Ctext x='96' y='150' font-family='monospace' font-size='20' font-weight='bold' text-anchor='middle' fill='%237aa3c8' letter-spacing='3'%3EBMS%3C/text%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%23060b18'/%3E%3Crect x='32' y='32' width='448' height='448' rx='64' fill='%230d1628' stroke='%2300d4ff' stroke-width='8'/%3E%3Ctext x='256' y='295' font-family='monospace' font-weight='bold' font-size='180' text-anchor='middle' fill='%2300d4ff'%3E%E2%9A%A1%3C/text%3E%3Ctext x='256' y='395' font-family='monospace' font-size='56' font-weight='bold' text-anchor='middle' fill='%237aa3c8' letter-spacing='6'%3EBMS%3C/text%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "IO Summary",
+      "short_name": "IO Summary",
+      "description": "Open IO Summary Generator with Zone support",
+      "url": "/?tab=module1"
+    },
+    {
+      "name": "Controller Selection",
+      "short_name": "Controller",
+      "description": "Open Controller Selection Tool",
+      "url": "/?tab=module2"
+    },
+    {
+      "name": "Data Manager",
+      "short_name": "Data Mgr",
+      "description": "Manage IO descriptions and controller database",
+      "url": "/?tab=module3"
+    }
+  ],
+  "prefer_related_applications": false
+}

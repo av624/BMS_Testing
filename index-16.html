@@ -1,0 +1,2879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta name="theme-color" content="#00d4ff"/>
+<link rel="manifest" href="manifest.json"/>
+<title>BMS Engineering Suite</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;500;600;700&family=Exo+2:wght@300;400;600;800&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#060b18;--bg2:#0d1628;--bgc:#111d35;--bgc2:#0e1830;--ac:#00d4ff;--ac2:#ff6b35;--ac3:#39ff14;--ac4:#bf5fff;--tp:#e8f4fd;--ts:#7aa3c8;--tm:#3d5a7a;--br:#1a3558;--bra:#00d4ff33;--dan:#ff3860;--warn:#ffdd57;--fd:'Exo 2',sans-serif;--fb:'Rajdhani',sans-serif;--fm:'Share Tech Mono',monospace;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--fb);background:var(--bg);color:var(--tp);min-height:100vh;font-size:15px;line-height:1.5;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(0,212,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,.03) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:0;}
+::-webkit-scrollbar{width:6px;height:6px;}::-webkit-scrollbar-track{background:var(--bg);}::-webkit-scrollbar-thumb{background:var(--ac);border-radius:3px;}
+/* TOPBAR */
+#topbar{position:sticky;top:0;z-index:100;background:rgba(6,11,24,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--bra);padding:0 20px;display:flex;align-items:center;gap:16px;height:58px;box-shadow:0 2px 24px rgba(0,212,255,.1);}
+.logo{font-family:var(--fd);font-weight:800;font-size:1.1rem;color:var(--ac);letter-spacing:2px;white-space:nowrap;display:flex;align-items:center;gap:8px;}
+.logo span{color:var(--ts);font-weight:300;font-size:.7rem;letter-spacing:3px;}
+.nav-tabs{display:flex;gap:4px;margin-left:8px;}
+.nav-tab{font-family:var(--fb);font-weight:600;font-size:.82rem;letter-spacing:1px;text-transform:uppercase;padding:7px 18px;border:1px solid transparent;border-radius:4px;cursor:pointer;color:var(--ts);background:transparent;transition:all .2s;}
+.nav-tab:hover{color:var(--ac);border-color:var(--bra);}
+.nav-tab.active{color:var(--bg);background:var(--ac);border-color:var(--ac);box-shadow:0 0 16px rgba(0,212,255,.4);}
+.topbar-right{margin-left:auto;display:flex;align-items:center;gap:8px;}
+/* INSTALL BTN */
+#installBtn{display:none;align-items:center;gap:6px;font-family:var(--fb);font-weight:700;font-size:.8rem;letter-spacing:1px;padding:8px 16px;border:1px solid var(--ac3);border-radius:4px;background:rgba(57,255,20,.08);color:var(--ac3);cursor:pointer;transition:all .2s;animation:pulse 2s infinite;}
+#installBtn.show{display:flex;}
+#installBtn:hover{background:rgba(57,255,20,.2);box-shadow:0 0 16px rgba(57,255,20,.4);animation:none;}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(57,255,20,.4);}50%{box-shadow:0 0 0 6px rgba(57,255,20,0);}}
+/* MODULES */
+.module{display:none;padding:20px;max-width:1400px;margin:0 auto;position:relative;z-index:1;}
+.module.active{display:block;}
+/* SECTION HEADER */
+.sec-hdr{margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid var(--br);}
+.sec-hdr h1{font-family:var(--fd);font-weight:800;font-size:1.6rem;color:var(--ac);letter-spacing:2px;text-transform:uppercase;}
+.sec-hdr p{color:var(--ts);font-size:.88rem;margin-top:4px;}
+/* CARDS */
+.card{background:var(--bgc);border:1px solid var(--br);border-radius:8px;padding:18px;margin-bottom:18px;box-shadow:0 4px 24px rgba(0,212,255,.06);transition:border-color .2s;animation:fadeIn .3s ease;}
+.card:hover{border-color:var(--bra);}
+.card-title{font-family:var(--fd);font-weight:700;font-size:.92rem;color:var(--ac);letter-spacing:2px;text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;}
+.card-title .title-left{display:flex;align-items:center;gap:8px;}
+.card-title .title-left::before{content:'';display:block;width:4px;height:16px;background:var(--ac);border-radius:2px;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+/* FORMS */
+.form-row{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:14px;}
+.form-group{display:flex;flex-direction:column;gap:5px;flex:1;min-width:160px;}
+.form-group label{font-family:var(--fm);font-size:.7rem;color:var(--ts);letter-spacing:1px;text-transform:uppercase;}
+.form-control{background:var(--bg2);border:1px solid var(--br);border-radius:4px;color:var(--tp);font-family:var(--fb);font-size:.92rem;padding:8px 12px;transition:border-color .2s,box-shadow .2s;outline:none;width:100%;}
+.form-control:focus{border-color:var(--ac);box-shadow:0 0 0 2px rgba(0,212,255,.15);}
+.form-control::placeholder{color:var(--tm);}
+select.form-control{cursor:pointer;}option{background:var(--bg2);}
+/* BUTTONS */
+.btn{font-family:var(--fb);font-weight:700;font-size:.82rem;letter-spacing:1px;text-transform:uppercase;padding:9px 18px;border:1px solid;border-radius:4px;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;}
+.btn-primary{background:var(--ac);border-color:var(--ac);color:var(--bg);}
+.btn-primary:hover{box-shadow:0 0 20px rgba(0,212,255,.5);transform:translateY(-1px);}
+.btn-secondary{background:transparent;border-color:var(--ac);color:var(--ac);}
+.btn-secondary:hover{background:rgba(0,212,255,.1);}
+.btn-danger{background:transparent;border-color:var(--dan);color:var(--dan);}
+.btn-danger:hover{background:rgba(255,56,96,.1);}
+.btn-success{background:transparent;border-color:var(--ac3);color:var(--ac3);}
+.btn-success:hover{background:rgba(57,255,20,.1);box-shadow:0 0 12px rgba(57,255,20,.3);}
+.btn-warning{background:transparent;border-color:var(--warn);color:var(--warn);}
+.btn-warning:hover{background:rgba(255,221,87,.1);}
+.btn-purple{background:transparent;border-color:var(--ac4);color:var(--ac4);}
+.btn-purple:hover{background:rgba(191,95,255,.1);box-shadow:0 0 12px rgba(191,95,255,.3);}
+.btn-orange{background:transparent;border-color:var(--ac2);color:var(--ac2);}
+.btn-orange:hover{background:rgba(255,107,53,.1);}
+.btn-sm{padding:5px 12px;font-size:.75rem;}
+.btn-xs{padding:3px 8px;font-size:.7rem;}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px;}
+/* TABLES */
+.table-wrap{overflow-x:auto;border-radius:8px;border:1px solid var(--br);}
+table{width:100%;border-collapse:collapse;font-family:var(--fb);font-size:.86rem;}
+thead tr{background:var(--bg2);border-bottom:2px solid var(--ac);}
+thead th{padding:10px 12px;text-align:left;font-family:var(--fm);font-size:.68rem;color:var(--ac);letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap;}
+tbody tr{border-bottom:1px solid var(--br);transition:background .1s;}
+tbody tr:hover{background:rgba(0,212,255,.04);}
+tbody tr:last-child{border-bottom:none;}
+tbody td{padding:8px 12px;color:var(--tp);}
+tbody td.mono{font-family:var(--fm);font-size:.8rem;}
+tbody td.center{text-align:center;}
+tfoot tr{background:var(--bg2);border-top:2px solid var(--ac);}
+tfoot td{padding:9px 12px;font-family:var(--fm);font-weight:700;font-size:.8rem;}
+/* BADGES */
+.badge{display:inline-block;padding:2px 7px;border-radius:3px;font-family:var(--fm);font-size:.68rem;font-weight:700;letter-spacing:1px;}
+.badge-di{background:rgba(0,212,255,.15);color:var(--ac);border:1px solid rgba(0,212,255,.3);}
+.badge-do{background:rgba(255,107,53,.15);color:var(--ac2);border:1px solid rgba(255,107,53,.3);}
+.badge-ai{background:rgba(57,255,20,.15);color:var(--ac3);border:1px solid rgba(57,255,20,.3);}
+.badge-ao{background:rgba(191,95,255,.15);color:var(--ac4);border:1px solid rgba(191,95,255,.3);}
+/* TOTALS */
+.totals-bar{display:flex;gap:14px;flex-wrap:wrap;padding:14px 18px;background:var(--bgc2);border:1px solid var(--br);border-radius:8px;margin:14px 0;}
+.total-item{display:flex;flex-direction:column;align-items:center;gap:3px;flex:1;min-width:70px;}
+.total-item .lbl{font-family:var(--fm);font-size:.65rem;color:var(--tm);letter-spacing:2px;text-transform:uppercase;}
+.total-item .val{font-family:var(--fd);font-size:1.8rem;font-weight:800;line-height:1;}
+.total-item.di .val{color:var(--ac);}
+.total-item.do-t .val{color:var(--ac2);}
+.total-item.ai .val{color:var(--ac3);}
+.total-item.ao .val{color:var(--ac4);}
+.total-item.tot .val{color:var(--tp);}
+/* SUBLOC */
+.subloc-card{background:var(--bgc);border:1px solid var(--br);border-radius:8px;margin-bottom:18px;overflow:hidden;transition:border-color .2s;animation:fadeIn .3s ease;}
+.subloc-card:hover{border-color:var(--bra);}
+.subloc-hdr{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;background:var(--bg2);border-bottom:1px solid var(--br);}
+.subloc-hdr h3{font-family:var(--fd);font-weight:700;font-size:.9rem;color:var(--ac);letter-spacing:2px;text-transform:uppercase;}
+.subloc-body{padding:18px;}
+/* COMP GRID */
+.comp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-bottom:14px;}
+.comp-item{display:flex;align-items:center;gap:9px;padding:11px;background:var(--bg2);border:1px solid var(--br);border-radius:6px;cursor:pointer;transition:all .2s;}
+.comp-item:hover{border-color:var(--ac);}
+.comp-item.selected{border-color:var(--ac);background:rgba(0,212,255,.07);}
+.comp-abbr{font-family:var(--fm);font-weight:700;font-size:.72rem;color:var(--ac);background:rgba(0,212,255,.12);border:1px solid rgba(0,212,255,.3);border-radius:4px;padding:4px 7px;letter-spacing:1px;white-space:nowrap;flex-shrink:0;}
+.comp-info{flex:1;}
+.comp-name{font-weight:700;font-size:.83rem;}
+.comp-qty{display:flex;align-items:center;gap:5px;margin-top:5px;}
+.comp-qty input{width:52px;background:var(--bg);border:1px solid var(--br);color:var(--ac);font-family:var(--fm);font-size:.88rem;padding:3px 7px;border-radius:3px;text-align:center;outline:none;}
+.comp-qty input:focus{border-color:var(--ac);}
+/* INSTANCES */
+.inst-group{margin-bottom:14px;}
+.inst-group-title{font-family:var(--fm);font-size:.75rem;color:var(--ac2);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;padding:5px 9px;background:rgba(255,107,53,.08);border-left:3px solid var(--ac2);border-radius:0 4px 4px 0;}
+.inst-row{display:flex;align-items:flex-start;gap:10px;padding:9px 11px;background:var(--bg2);border:1px solid var(--br);border-radius:6px;margin-bottom:7px;flex-wrap:wrap;}
+.inst-name{font-family:var(--fm);font-size:.88rem;color:var(--ac);min-width:75px;padding-top:5px;font-weight:700;}
+.desc-grid{display:flex;flex-wrap:wrap;gap:5px;flex:1;}
+.desc-item{display:flex;align-items:center;gap:5px;padding:4px 9px;background:var(--bg);border:1px solid var(--br);border-radius:4px;cursor:pointer;transition:all .15s;font-size:.78rem;}
+.desc-item:hover{border-color:var(--ac);}
+.desc-item.selected{border-color:var(--ac3);background:rgba(57,255,20,.07);}
+.desc-chk{width:13px;height:13px;border:1px solid var(--br);border-radius:2px;display:flex;align-items:center;justify-content:center;font-size:.58rem;flex-shrink:0;}
+.desc-item.selected .desc-chk{background:var(--ac3);border-color:var(--ac3);color:var(--bg);}
+.io-pills{display:flex;gap:3px;margin-left:3px;}
+.io-pill{font-family:var(--fm);font-size:.58rem;padding:1px 4px;border-radius:2px;font-weight:700;}
+.io-pill.di{background:rgba(0,212,255,.15);color:var(--ac);}
+.io-pill.do-p{background:rgba(255,107,53,.15);color:var(--ac2);}
+.io-pill.ai{background:rgba(57,255,20,.15);color:var(--ac3);}
+.io-pill.ao{background:rgba(191,95,255,.15);color:var(--ac4);}
+/* MODULE2 */
+.io-input-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;}
+.io-inp-item{display:flex;flex-direction:column;gap:5px;}
+.io-inp-item label{font-family:var(--fm);font-size:.7rem;color:var(--ts);letter-spacing:1px;text-transform:uppercase;}
+.io-inp-item input{background:var(--bg2);border:1px solid var(--br);border-radius:4px;color:var(--tp);font-family:var(--fd);font-weight:700;font-size:1.3rem;text-align:center;padding:9px;outline:none;transition:border-color .2s;}
+.io-inp-item input:focus{border-color:var(--ac);}
+.io-inp-item.di input{color:var(--ac);}
+.io-inp-item.do-i input{color:var(--ac2);}
+.io-inp-item.ai input{color:var(--ac3);}
+.io-inp-item.ao input{color:var(--ac4);}
+.io-inp-item.sft input{color:var(--warn);}
+.mode-sel{display:flex;gap:10px;}
+.mode-btn{flex:1;padding:11px;border:1px solid var(--br);border-radius:6px;background:transparent;color:var(--ts);font-family:var(--fb);font-weight:700;font-size:.82rem;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:all .2s;text-align:center;}
+.mode-btn.active.eng{border-color:var(--ac);color:var(--ac);background:rgba(0,212,255,.1);}
+.mode-btn.active.cost{border-color:var(--ac2);color:var(--ac2);background:rgba(255,107,53,.1);}
+.mode-btn:not(.active):hover{border-color:var(--bra);color:var(--tp);}
+/* RESULTS */
+.result-block{background:var(--bgc2);border:1px solid var(--br);border-radius:8px;padding:18px;margin-bottom:14px;animation:fadeIn .3s ease;}
+.result-block h3{font-family:var(--fm);font-size:.75rem;color:var(--ac);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px;padding-bottom:7px;border-bottom:1px solid var(--br);}
+.ctrl-display{display:flex;align-items:center;gap:18px;flex-wrap:wrap;}
+.ctrl-name{font-family:var(--fd);font-weight:800;font-size:1.5rem;color:var(--ac);}
+.ctrl-specs{display:flex;gap:10px;flex-wrap:wrap;}
+.ctrl-spec{display:flex;flex-direction:column;align-items:center;padding:7px 12px;background:var(--bg2);border:1px solid var(--br);border-radius:6px;gap:3px;}
+.ctrl-spec .s-lbl{font-family:var(--fm);font-size:.63rem;color:var(--tm);letter-spacing:1px;}
+.ctrl-spec .s-val{font-family:var(--fd);font-weight:700;font-size:1rem;}
+.ctrl-spec.di .s-val{color:var(--ac);}
+.ctrl-spec.do-s .s-val{color:var(--ac2);}
+.ctrl-spec.uio .s-val{color:var(--ac4);}
+.ctrl-spec.sft .s-val{color:var(--warn);}
+.mod-row{display:flex;align-items:center;gap:10px;padding:9px 12px;background:var(--bg2);border:1px solid var(--br);border-radius:6px;margin-bottom:7px;flex-wrap:wrap;}
+.mod-tag{font-family:var(--fm);font-weight:700;font-size:.8rem;color:var(--ac);min-width:115px;}
+.mod-alloc{font-size:.78rem;color:var(--ts);flex:1;}
+.mod-spare{font-family:var(--fm);font-size:.72rem;color:var(--ac3);}
+.mod-power{font-family:var(--fm);font-size:.72rem;color:var(--warn);margin-left:auto;}
+.rail-block{background:var(--bg2);border:1px solid var(--br);border-radius:6px;padding:12px;margin-bottom:9px;}
+.rail-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px;}
+.rail-title{font-family:var(--fm);font-size:.78rem;color:var(--ac2);letter-spacing:1px;}
+.rail-pwr{font-family:var(--fm);font-size:.72rem;color:var(--warn);}
+.rail-mods{display:flex;gap:5px;flex-wrap:wrap;}
+.rail-mod-tag{padding:3px 9px;background:var(--bg);border:1px solid var(--br);border-radius:4px;font-family:var(--fm);font-size:.7rem;color:var(--ts);}
+.pwr-bar-wrap{margin-top:7px;height:5px;background:var(--bg);border-radius:3px;overflow:hidden;}
+.pwr-bar{height:100%;border-radius:3px;transition:width .4s;}
+.pwr-bar.ok{background:var(--ac3);}
+.pwr-bar.warn{background:var(--warn);}
+.pwr-bar.over{background:var(--dan);}
+/* TOAST */
+#toast-ct{position:fixed;top:68px;right:18px;z-index:9999;display:flex;flex-direction:column;gap:7px;}
+.toast{padding:11px 16px;border-radius:6px;font-family:var(--fb);font-weight:600;font-size:.85rem;border:1px solid;backdrop-filter:blur(10px);animation:toastIn .3s ease;max-width:320px;}
+.toast.success{background:rgba(57,255,20,.12);border-color:var(--ac3);color:var(--ac3);}
+.toast.error{background:rgba(255,56,96,.12);border-color:var(--dan);color:var(--dan);}
+.toast.info{background:rgba(0,212,255,.12);border-color:var(--ac);color:var(--ac);}
+@keyframes toastIn{from{opacity:0;transform:translateX(20px);}to{opacity:1;transform:none;}}
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(6,11,24,.85);backdrop-filter:blur(6px);z-index:500;display:flex;align-items:center;justify-content:center;padding:20px;animation:fadeIn .2s ease;}
+.modal{background:var(--bgc);border:1px solid var(--bra);border-radius:10px;padding:24px;width:100%;max-width:560px;max-height:90vh;overflow-y:auto;box-shadow:0 16px 64px rgba(0,212,255,.15);}
+.modal h2{font-family:var(--fd);font-weight:700;font-size:1.1rem;color:var(--ac);letter-spacing:2px;text-transform:uppercase;margin-bottom:18px;padding-bottom:10px;border-bottom:1px solid var(--br);}
+.modal-footer{display:flex;gap:8px;justify-content:flex-end;margin-top:18px;padding-top:14px;border-top:1px solid var(--br);}
+/* DATA MANAGER TABS */
+.dm-tabs{display:flex;gap:4px;margin-bottom:16px;border-bottom:1px solid var(--br);padding-bottom:0;}
+.dm-tab{font-family:var(--fb);font-weight:600;font-size:.8rem;letter-spacing:1px;text-transform:uppercase;padding:8px 16px;border:none;border-bottom:2px solid transparent;background:transparent;color:var(--ts);cursor:pointer;transition:all .2s;margin-bottom:-1px;}
+.dm-tab.active{color:var(--ac);border-bottom-color:var(--ac);}
+.dm-tab:hover:not(.active){color:var(--tp);}
+.dm-panel{display:none;}
+.dm-panel.active{display:block;}
+/* IO DB TABLE action btns */
+.act-btn{font-family:var(--fm);font-size:.65rem;padding:2px 7px;border:1px solid;border-radius:3px;cursor:pointer;background:transparent;transition:all .15s;white-space:nowrap;}
+.act-btn.edit{border-color:var(--ac);color:var(--ac);}
+.act-btn.edit:hover{background:rgba(0,212,255,.1);}
+.act-btn.del{border-color:var(--dan);color:var(--dan);}
+.act-btn.del:hover{background:rgba(255,56,96,.1);}
+/* MISC */
+.empty-state{text-align:center;padding:36px 20px;color:var(--tm);font-family:var(--fm);font-size:.82rem;}
+.empty-state .icon{font-size:2.2rem;margin-bottom:10px;opacity:.5;}
+.chip{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;background:var(--bg2);border:1px solid var(--br);border-radius:20px;font-family:var(--fm);font-size:.68rem;color:var(--ts);}
+td.remarks{font-size:.73rem;color:var(--ts);font-style:italic;}
+.text-ac{color:var(--ac);}
+.text-muted{color:var(--tm);font-size:.82rem;}
+.mt-16{margin-top:16px;}
+@media(max-width:768px){#topbar{padding:0 10px;gap:8px;}.logo span{display:none;}.nav-tab{padding:5px 10px;font-size:.72rem;}.module{padding:10px;}.form-row{flex-direction:column;}.comp-grid{grid-template-columns:1fr 1fr;}}
+/* SUM TABS (sub-location summary tabs) */
+.sum-tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:14px;border-bottom:1px solid var(--br);padding-bottom:0;}
+.sum-tab{font-family:var(--fb);font-weight:600;font-size:.78rem;letter-spacing:1px;text-transform:uppercase;padding:7px 14px;border:none;border-bottom:2px solid transparent;background:transparent;color:var(--ts);cursor:pointer;transition:all .2s;margin-bottom:-1px;white-space:nowrap;}
+.sum-tab.active{color:var(--ac);border-bottom-color:var(--ac);}
+.sum-tab:hover:not(.active){color:var(--tp);}
+.sum-panel{display:none;}
+.sum-panel.active{display:block;}
+/* sl totals mini bar */
+.sl-totals{display:flex;gap:10px;flex-wrap:wrap;padding:10px 14px;background:var(--bgc2);border:1px solid var(--br);border-radius:6px;margin:10px 0;}
+.sl-tot-item{display:flex;align-items:center;gap:6px;font-family:var(--fm);font-size:.78rem;}
+.sl-tot-item .k{color:var(--tm);letter-spacing:1px;}
+.sl-tot-item .v{font-weight:700;font-size:1rem;}
+.sl-tot-item.di .v{color:var(--ac);}
+.sl-tot-item.do-t .v{color:var(--ac2);}
+.sl-tot-item.ai .v{color:var(--ac3);}
+.sl-tot-item.ao .v{color:var(--ac4);}
+/* section tabs for module 1 */
+.m1-tabs{display:flex;gap:4px;margin-bottom:18px;}
+.m1-tab{font-family:var(--fb);font-weight:600;font-size:.8rem;letter-spacing:1px;text-transform:uppercase;padding:8px 16px;border:1px solid var(--br);border-radius:4px;background:transparent;color:var(--ts);cursor:pointer;transition:all .2s;}
+.m1-tab.active{background:var(--bg2);border-color:var(--ac);color:var(--ac);}
+.m1-tab:hover:not(.active){border-color:var(--bra);color:var(--tp);}
+.m1-section{display:none;}
+.m1-section.active{display:block;}
+/* highlight row on hover actions */
+.row-actions{display:flex;gap:4px;white-space:nowrap;}
+input[type=checkbox]{width:14px;height:14px;accent-color:var(--ac);cursor:pointer;}
+
+
+/* ── ZONE SUPPORT inside sub-locations ──────────────────── */
+.sl-zone-bar{display:flex;align-items:center;gap:12px;padding:10px 0 14px;border-bottom:1px solid var(--br);margin-bottom:14px;flex-wrap:wrap;}
+.sl-zone-bar label{font-family:var(--fm);font-size:.7rem;color:var(--ts);letter-spacing:1px;text-transform:uppercase;white-space:nowrap;}
+.sl-zone-bar select{background:var(--bg2);border:1px solid var(--br);border-radius:4px;color:var(--tp);font-family:var(--fb);font-weight:600;font-size:.88rem;padding:6px 12px;outline:none;cursor:pointer;transition:border-color .2s;}
+.sl-zone-bar select:focus{border-color:var(--ac);}
+.zone-tabs-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:12px;}
+.zone-tab-btn{font-family:var(--fb);font-weight:600;font-size:.78rem;letter-spacing:1px;padding:6px 14px;border:1px solid var(--br);border-radius:4px;background:transparent;color:var(--ts);cursor:pointer;transition:all .2s;}
+.zone-tab-btn.active{border-color:var(--ac4);color:var(--ac4);background:rgba(191,95,255,.08);}
+.zone-tab-btn:hover:not(.active){border-color:var(--bra);color:var(--tp);}
+.zone-add-btn{font-family:var(--fb);font-weight:700;font-size:.75rem;letter-spacing:1px;padding:5px 12px;border:1px dashed var(--ac3);border-radius:4px;background:transparent;color:var(--ac3);cursor:pointer;transition:all .2s;}
+.zone-add-btn:hover{background:rgba(57,255,20,.08);}
+.zone-panel{display:none;}
+.zone-panel.active{display:block;}
+.zone-hdr-row{display:flex;align-items:center;gap:8px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--br);}
+.zone-name-display{font-family:var(--fd);font-weight:700;font-size:.9rem;color:var(--ac4);flex:1;}
+.zone-name-edit{background:var(--bg2);border:1px solid var(--ac4);border-radius:4px;color:var(--tp);font-family:var(--fb);font-weight:600;font-size:.9rem;padding:5px 10px;outline:none;flex:1;}
+
+/* ── ZONE IO CALCULATION TABLE ───────────────────────── */
+.zone-io-calc-wrap{margin-top:16px;}
+.zone-io-calc-wrap h4{font-family:var(--fm);font-size:.72rem;color:var(--ac4);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;}
+.zone-totals-mini{display:flex;gap:8px;flex-wrap:wrap;padding:10px 14px;background:rgba(191,95,255,.06);border:1px solid rgba(191,95,255,.2);border-radius:6px;margin-bottom:10px;}
+.zone-tot-chip{display:flex;align-items:center;gap:5px;font-family:var(--fm);font-size:.75rem;}
+.zone-tot-chip .ztk{color:var(--tm);letter-spacing:1px;text-transform:uppercase;}
+.zone-tot-chip.di .ztv{color:var(--ac);font-weight:700;}
+.zone-tot-chip.do-c .ztv{color:var(--ac2);font-weight:700;}
+.zone-tot-chip.ai .ztv{color:var(--ac3);font-weight:700;}
+.zone-tot-chip.ao .ztv{color:var(--ac4);font-weight:700;}
+.zone-tot-chip.tot .ztv{color:var(--tp);font-weight:700;}
+/* btn-orange for PDF */
+.btn-orange{background:transparent;border-color:var(--ac2);color:var(--ac2);}
+.btn-orange:hover{background:rgba(255,107,53,.1);box-shadow:0 0 12px rgba(255,107,53,.3);}
+/* sub-loc summary section in summary tab */
+.sl-summary-block{background:var(--bgc2);border:1px solid var(--br);border-radius:6px;padding:12px 16px;margin-bottom:10px;}
+.sl-summary-block h4{font-family:var(--fm);font-size:.7rem;color:var(--ac);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;}
+.sl-summary-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+.sl-summary-name{font-family:var(--fb);font-weight:600;font-size:.9rem;color:var(--tp);}
+.sl-summary-chips{display:flex;gap:6px;flex-wrap:wrap;}
+
+</style>
+</head>
+<body>
+
+<nav id="topbar">
+  <div class="logo">⚡ BMS Suite <span>Engineering Platform</span></div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" data-mod="module1">IO Summary</button>
+    <button class="nav-tab" data-mod="module2">Controller Selection</button>
+    <button class="nav-tab" data-mod="module3">Data Manager</button>
+  </div>
+  <div class="topbar-right">
+    <button id="installBtn" title="Install as PWA — works offline">📲 Install App</button>
+  </div>
+</nav>
+
+<div id="toast-ct"></div>
+
+<!-- ═══════════════════════ MODULE 1 ═══════════════════════ -->
+<div id="module1" class="module active">
+  <div class="sec-hdr">
+    <h1>IO Summary Generator</h1>
+    <p>Build your project IO list by sub-location, component and instance</p>
+  </div>
+
+  <div class="m1-tabs">
+    <button class="m1-tab active" data-sec="sec-project">Project Setup</button>
+    <button class="m1-tab" data-sec="sec-sublocs">Sub-Locations</button>
+    <button class="m1-tab" data-sec="sec-summary">IO Summary</button>
+  </div>
+
+  <!-- PROJECT SETUP -->
+  <div id="sec-project" class="m1-section active">
+    <div class="card">
+      <div class="card-title"><span class="title-left">Project Information</span></div>
+      <div class="form-row">
+        <div class="form-group"><label>Project Name</label><input class="form-control" id="projName" placeholder="e.g. Al Barsha Mall BMS"/></div>
+        <div class="form-group"><label>Location</label><input class="form-control" id="projLoc" placeholder="e.g. Dubai, UAE"/></div>
+        <div class="form-group"><label>Engineer</label><input class="form-control" id="projEng" placeholder="e.g. John Smith"/></div>
+        <div class="form-group"><label>Date</label><input class="form-control" id="projDate" type="date"/></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="saveProjectBtn">💾 Save Project</button>
+        <button class="btn btn-danger btn-sm" id="clearAllBtn">🗑 Clear All Data</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUB-LOCATIONS -->
+  <div id="sec-sublocs" class="m1-section">
+    <div class="card">
+      <div class="card-title"><span class="title-left">Add Sub-Location</span></div>
+      <div class="form-row">
+        <div class="form-group"><label>Sub-Location Name</label><input class="form-control" id="slName" placeholder="e.g. Plant Room, Ground Floor"/></div>
+        <div class="form-group" style="justify-content:flex-end;"><label>&nbsp;</label>
+          <button class="btn btn-primary" id="addSlBtn">+ Add Sub-Location</button>
+        </div>
+      </div>
+    </div>
+    <div id="slContainer"></div>
+  </div>
+
+  <!-- IO SUMMARY -->
+  <div id="sec-summary" class="m1-section">
+    <div class="card" id="summaryCard">
+      <div class="card-title">
+        <span class="title-left">IO Summary</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-success btn-sm" id="exportIoBtn">📊 Export Excel</button>
+          <button class="btn btn-warning btn-sm" id="exportZoneExcelBtn">📋 Zone IO Excel</button>
+          <button class="btn btn-orange btn-sm" id="generatePdfBtn">📄 PDF Report</button>
+          <button class="btn btn-purple btn-sm" id="sendCtrlBtn">➜ Send to Controller</button>
+        </div>
+      </div>
+      <!-- Summary view tabs -->
+      <div class="sum-tabs">
+        <button class="sum-tab active" data-sum="sum-combined">Combined Summary</button>
+        <div id="sum-sl-tabs" style="display:contents;"></div>
+      </div>
+      <!-- Combined summary -->
+      <div id="sum-combined" class="sum-panel active">
+        <div class="totals-bar">
+          <div class="total-item di"><span class="lbl">DI</span><span class="val" id="tot-di">0</span></div>
+          <div class="total-item do-t"><span class="lbl">DO</span><span class="val" id="tot-do">0</span></div>
+          <div class="total-item ai"><span class="lbl">AI</span><span class="val" id="tot-ai">0</span></div>
+          <div class="total-item ao"><span class="lbl">AO</span><span class="val" id="tot-ao">0</span></div>
+          <div class="total-item tot"><span class="lbl">Total IO</span><span class="val" id="tot-total">0</span></div>
+        </div>
+        <div class="table-wrap">
+          <table id="ioTable">
+            <thead><tr>
+              <th>#</th><th>Sub-Location</th><th>Zone</th><th>Component</th><th>Instance</th>
+              <th>Description</th><th>DI</th><th>DO</th><th>AI</th><th>AO</th>
+              <th>Conclus</th><th>Remarks</th><th>Actions</th>
+            </tr></thead>
+            <tbody id="ioTbody"></tbody>
+            <tfoot><tr>
+              <td colspan="6" style="color:var(--tm);font-family:var(--fm);font-size:.68rem;letter-spacing:1px;">TOTAL</td>
+              <td style="color:var(--ac);font-family:var(--fm);" id="foot-di">0</td>
+              <td style="color:var(--ac2);font-family:var(--fm);" id="foot-do">0</td>
+              <td style="color:var(--ac3);font-family:var(--fm);" id="foot-ai">0</td>
+              <td style="color:var(--ac4);font-family:var(--fm);" id="foot-ao">0</td>
+              <td colspan="3"></td>
+            </tr></tfoot>
+          </table>
+        </div>
+      </div>
+      <!-- Per sub-location panels rendered dynamically -->
+      <div id="sum-sl-panels"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ MODULE 2 ═══════════════════════ -->
+<div id="module2" class="module">
+  <div class="sec-hdr">
+    <h1>Controller Selection Tool</h1>
+    <p>Automated BMS controller and extension module allocation with rail engineering</p>
+  </div>
+  <div class="card">
+    <div class="card-title"><span class="title-left">IO Requirements</span></div>
+    <div class="io-input-grid">
+      <div class="io-inp-item di"><label>DI — Digital Input</label><input type="number" id="c-di" value="0" min="0"/></div>
+      <div class="io-inp-item do-i"><label>DO — Digital Output</label><input type="number" id="c-do" value="0" min="0"/></div>
+      <div class="io-inp-item ai"><label>AI — Analog Input</label><input type="number" id="c-ai" value="0" min="0"/></div>
+      <div class="io-inp-item ao"><label>AO — Analog Output</label><input type="number" id="c-ao" value="0" min="0"/></div>
+      <div class="io-inp-item sft"><label>SFT — Soft Points</label><input type="number" id="c-sft" value="0" min="0"/></div>
+    </div>
+    <div class="mt-16">
+      <div class="card-title" style="margin-bottom:8px;"><span class="title-left">Optimization Mode</span></div>
+      <div class="mode-sel">
+        <button class="mode-btn active eng" data-mode="engineering">⚙ Engineering Mode<br><small style="font-weight:400;text-transform:none;letter-spacing:0;font-size:.75rem;">Minimize modules, maximize capacity</small></button>
+        <button class="mode-btn cost" data-mode="cost">💰 Cost Mode<br><small style="font-weight:400;text-transform:none;letter-spacing:0;font-size:.75rem;">Use cheapest modules first</small></button>
+      </div>
+    </div>
+    <div class="btn-row" style="margin-top:18px;">
+      <button class="btn btn-primary" id="runSelBtn">⚡ Run Controller Selection</button>
+      <button class="btn btn-success btn-sm" id="exportCtrlBtn">📊 Export Results</button>
+      <button class="btn btn-danger btn-sm" id="clearCtrlBtn">✕ Clear</button>
+    </div>
+  </div>
+  <div id="ctrlResults" style="display:none;"></div>
+</div>
+
+<!-- ═══════════════════════ MODULE 3: DATA MANAGER ═══════════════════════ -->
+<div id="module3" class="module">
+  <div class="sec-hdr">
+    <h1>Data Manager</h1>
+    <p>View, add, edit, delete and export all reference data — IO descriptions, controllers and TXM modules</p>
+  </div>
+
+  <div class="dm-tabs">
+    <button class="dm-tab active" data-dm="dm-io">IO Descriptions</button>
+    <button class="dm-tab" data-dm="dm-ctrl">Controllers</button>
+    <button class="dm-tab" data-dm="dm-txm">TXM Modules</button>
+    <button class="dm-tab" data-dm="dm-import">Import from Excel</button>
+  </div>
+
+  <!-- IO DESCRIPTIONS PANEL -->
+  <div id="dm-io" class="dm-panel active">
+    <div class="card">
+      <div class="card-title">
+        <span class="title-left">IO Descriptions Database</span>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-primary btn-sm" id="addIoBtn">+ Add Description</button>
+          <button class="btn btn-success btn-sm" id="exportIoDbBtn">📊 Export</button>
+        </div>
+      </div>
+      <div class="form-row" style="margin-bottom:10px;">
+        <div class="form-group" style="min-width:120px;max-width:200px;">
+          <label>Filter by Component</label>
+          <select class="form-control" id="ioFilterComp">
+            <option value="">All Components</option>
+            <option>AHU</option><option>Cooling Tower</option><option>Pump</option><option>Chiller</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table id="ioDbTable">
+          <thead><tr><th>#</th><th>Component</th><th>Description</th><th>DI</th><th>DO</th><th>AI</th><th>AO</th><th>Conclus</th><th>Remarks</th><th>Actions</th></tr></thead>
+          <tbody id="ioDbTbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTROLLERS PANEL -->
+  <div id="dm-ctrl" class="dm-panel">
+    <div class="card">
+      <div class="card-title">
+        <span class="title-left">Controllers Database</span>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-primary btn-sm" id="addCtrlDbBtn">+ Add Controller</button>
+          <button class="btn btn-success btn-sm" id="exportCtrlDbBtn">📊 Export</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table id="ctrlDbTable">
+          <thead><tr><th>#</th><th>Model</th><th>DI</th><th>DO</th><th>UIO</th><th>Ext IO</th><th>SFT</th><th>Max Bus (mA)</th><th>Description</th><th>Actions</th></tr></thead>
+          <tbody id="ctrlDbTbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- TXM MODULES PANEL -->
+  <div id="dm-txm" class="dm-panel">
+    <div class="card">
+      <div class="card-title">
+        <span class="title-left">TXM Modules Database</span>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-primary btn-sm" id="addTxmBtn">+ Add Module</button>
+          <button class="btn btn-success btn-sm" id="exportTxmBtn">📊 Export</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table id="txmDbTable">
+          <thead><tr><th>#</th><th>Module</th><th>DI</th><th>DO</th><th>AI</th><th>AO</th><th>UIO</th><th>XIO</th><th>Power (mA)</th><th>Cost Rank</th><th>Type</th><th>Actions</th></tr></thead>
+          <tbody id="txmDbTbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- IMPORT PANEL -->
+  <div id="dm-import" class="dm-panel">
+    <div class="card">
+      <div class="card-title"><span class="title-left">Import from Excel</span></div>
+      <p class="text-muted" style="margin-bottom:16px;">Upload an Excel file to bulk-update IO descriptions, controllers or TXM modules. Download templates first to see the required format.</p>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Select Data Type</label>
+          <select class="form-control" id="importType">
+            <option value="io">IO Descriptions</option>
+            <option value="ctrl">Controllers</option>
+            <option value="txm">TXM Modules</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Import Mode</label>
+          <select class="form-control" id="importMode">
+            <option value="append">Append (add to existing)</option>
+            <option value="replace">Replace all (overwrite)</option>
+          </select>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-secondary" id="dlTemplateBtn">⬇ Download Template</button>
+        <button class="btn btn-primary" id="importFileBtn">📂 Choose Excel File</button>
+        <input type="file" id="importFileInput" accept=".xlsx,.xls" style="display:none;"/>
+      </div>
+      <div id="importPreview" style="margin-top:16px;display:none;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ MODAL ═══════════════════════ -->
+<div id="modalOverlay" class="modal-overlay" style="display:none;">
+  <div class="modal" id="modalBox">
+    <h2 id="modalTitle">Edit</h2>
+    <div id="modalBody"></div>
+    <div class="modal-footer">
+      <button class="btn btn-danger btn-sm" id="modalCancel">Cancel</button>
+      <button class="btn btn-primary" id="modalSave">Save</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<script>
+// ============================================================
+// DATABASE (editable at runtime, persisted to localStorage)
+// ============================================================
+const DEFAULT_IO_DB = {
+  AHU:[
+    {desc:"AHU ON/OFF Command",        DI:0,DO:1,AI:0,AO:0,conclus:"DO",remark:"Relay Command"},
+    {desc:"AHU ON/OFF Status",         DI:1,DO:0,AI:0,AO:0,conclus:"DI",remark:"Potential free contact"},
+    {desc:"AHU Trip Status",           DI:1,DO:0,AI:0,AO:0,conclus:"DI",remark:"Potential free contact"},
+    {desc:"AHU Auto/Manual Status",    DI:1,DO:0,AI:0,AO:0,conclus:"DI",remark:"Potential free contact"},
+    {desc:"Return Air Temperature",    DI:0,DO:0,AI:1,AO:0,conclus:"AI",remark:"4-20mA / 0-10V Input"},
+    {desc:"Supply Air Temperature",    DI:0,DO:0,AI:1,AO:0,conclus:"AI",remark:"4-20mA / 0-10V Input"},
+    {desc:"CO₂ Sensor",               DI:0,DO:0,AI:1,AO:0,conclus:"AI",remark:"4-20mA / 0-10V Input"},
+    {desc:"Humidity Sensor",           DI:0,DO:0,AI:1,AO:0,conclus:"AI",remark:"4-20mA / 0-10V Input"},
+    {desc:"Filter DP Status",          DI:1,DO:0,AI:0,AO:0,conclus:"DI",remark:"Potential free contact"},
+    {desc:"Damper Control",            DI:0,DO:0,AI:0,AO:1,conclus:"AO",remark:"4-20mA / 0-10V Output"},
+    {desc:"Valve Control (CHV Valve)", DI:0,DO:0,AI:0,AO:1,conclus:"AO",remark:"4-20mA / 0-10V Output"},
+    {desc:"VFD Speed Feedback",        DI:0,DO:0,AI:1,AO:0,conclus:"AI",remark:"4-20mA / 0-10V Input"},
+    {desc:"VFD Speed Control",         DI:0,DO:0,AI:0,AO:1,conclus:"AO",remark:"4-20mA / 0-10V Output"},
+  ],
+  "Cooling Tower":[
+    {desc:"Cooling Tower Start/Stop",  DI:0,DO:1,AI:0,AO:0,conclus:"DO",remark:"Relay Command"},
+    {desc:"Cooling Tower Run Status",  DI:1,DO:0,AI:0,AO:0,conclus:"DI",remark:"Potential free contact"},
+    {desc:"Cooling Tower Trip Status", DI:1,DO:0,AI:0,AO:0,conclus:"DI",remark:"Potential free contact"},
+    {desc:"Cooling Tower Fan Status",  DI:1,DO:0,AI:0,AO:0,conclus:"DI",remark:"Potential free contact"},
+    {desc:"Cooling Tower Temperature", DI:0,DO:0,AI:1,AO:0,conclus:"AI",remark:"4-20mA / 0-10V Input"},
+    {desc:"Basin Level",               DI:0,DO:0,AI:1,AO:0,conclus:"AI",remark:"4-20mA / 0-10V Input"},
+  ],
+  Pump:[
+    {desc:"Pump ON/OFF Command",       DI:0,DO:1,AI:0,AO:0,conclus:"DO",remark:"Relay Command"},
+    {desc:"Pump ON/OFF Status",        DI:1,DO:0,AI:0,AO:0,conclus:"DI",remark:"Potential free contact"},
+    {desc:"Pump Trip Indication",      DI:1,DO:0,AI:0,AO:0,conclus:"DI",remark:"Potential free contact"},
+    {desc:"Pump Auto/Manual Status",   DI:1,DO:0,AI:0,AO:0,conclus:"DI",remark:"Potential free contact"},
+    {desc:"Pump Feedback Status",      DI:1,DO:0,AI:0,AO:0,conclus:"DI",remark:"Potential free contact"},
+  ],
+  Chiller:[
+    {desc:"Chiller ON/OFF Command",    DI:0,DO:1,AI:0,AO:0,conclus:"DO",remark:"Relay Command"},
+    {desc:"Chiller ON/OFF Status",     DI:1,DO:0,AI:0,AO:0,conclus:"DI",remark:"Potential free contact"},
+    {desc:"Chiller Trip Status",       DI:1,DO:0,AI:0,AO:0,conclus:"DI",remark:"Potential free contact"},
+    {desc:"Chiller Alarm Status",      DI:1,DO:0,AI:0,AO:0,conclus:"DI",remark:"Potential free contact"},
+    {desc:"Chiller Fault Reset",       DI:0,DO:1,AI:0,AO:0,conclus:"DO",remark:"Relay Command"},
+    {desc:"Leaving Water Temperature", DI:0,DO:0,AI:1,AO:0,conclus:"AI",remark:"4-20mA / 0-10V Input"},
+    {desc:"Entering Water Temperature",DI:0,DO:0,AI:1,AO:0,conclus:"AI",remark:"4-20mA / 0-10V Input"},
+    {desc:"Chilled Water Flow",        DI:0,DO:0,AI:1,AO:0,conclus:"AI",remark:"4-20mA / 0-10V Input"},
+    {desc:"Modulating Valve Control",  DI:0,DO:0,AI:0,AO:1,conclus:"AO",remark:"4-20mA / 0-10V Output"},
+  ]
+};
+
+// ── Controllers: exact data from reference sheet ─────────────────────────────
+// Onboard IO = fixed ports built into the controller
+// extIO      = additional IO capacity via TXM modules on the bus
+// Total max IO capacity = Onboard DI + Onboard DO + Onboard UIO + extIO
+const DEFAULT_CONTROLLERS = [
+  // model                 onboard→             extIO  SFT   maxPwr  desc
+  {model:"PXC4.E16S-2",   DI:16,DO:0,UIO:4,  extIO:50,  SFT:0,    maxPwr:300, desc:"Onboard: 16 DI + 4 UIO | Extendable: 50 pts"},
+  {model:"PXC4.E16-2/M16",DI:16,DO:0,UIO:4,  extIO:50,  SFT:40,   maxPwr:300, desc:"Onboard: 16 DI + 4 UIO | Extendable: 50 pts | 40 SFT"},
+  {model:"PXC5.E24/E24-N",DI:24,DO:2,UIO:6,  extIO:80,  SFT:120,  maxPwr:300, desc:"Onboard: 24 DI + 2 DO + 6 UIO | Extendable: 80 pts"},
+  {model:"PXC7.E400S",    DI:1, DO:0,UIO:0,  extIO:100, SFT:100,  maxPwr:300, desc:"Onboard: 1 DI | Extendable: 100 pts | 100 SFT"},
+  {model:"PXC7.E400M",    DI:1, DO:0,UIO:0,  extIO:200, SFT:250,  maxPwr:300, desc:"Onboard: 1 DI | Extendable: 200 pts | 250 SFT"},
+  {model:"PXC7.E400L",    DI:1, DO:0,UIO:0,  extIO:400, SFT:600,  maxPwr:300, desc:"Onboard: 1 DI | Extendable: 400 pts | 600 SFT"},
+  {model:"PXC5.E003",     DI:1, DO:0,UIO:0,  extIO:0,   SFT:2000, maxPwr:300, desc:"Software-only controller | 2000 SFT | No TXM bus"},
+];
+
+// ── TXM Modules: exact data from reference sheet ─────────────────────────────
+// TXM1.8U  — 8 UIO ports (can act as DI / AI / AO depending on configuration)
+// TXM1.8X  — 8 XIO ports (special extended IO)
+// TXM1.4D3R— Hybrid: 4 DI + 3 DO (most cost-effective when both DI and DO needed)
+const DEFAULT_TXM = {
+  "TXM1.8D":  {DI:8, DO:0, AI:0, AO:0, UIO:0, XIO:0, power:53,  costRank:2, type:"DI"},
+  "TXM1.16D": {DI:16,DO:0, AI:0, AO:0, UIO:0, XIO:0, power:65,  costRank:3, type:"DI"},
+  "TXM1.8U":  {DI:0, DO:0, AI:0, AO:0, UIO:8, XIO:0, power:59,  costRank:5, type:"UIO"},
+  "TXM1.8X":  {DI:0, DO:0, AI:0, AO:0, UIO:0, XIO:8, power:230, costRank:6, type:"XIO"},
+  "TXM1.6R":  {DI:0, DO:6, AI:0, AO:0, UIO:0, XIO:0, power:68,  costRank:4, type:"DO"},
+  "TXM1.4D3R":{DI:4, DO:3, AI:0, AO:0, UIO:0, XIO:0, power:42,  costRank:1, type:"HYBRID"},
+};
+
+const MAX_RAIL_POWER = 300;
+const ADDRESS_KEY = [
+  {max:12, key:"TXA1.K12",  note:"Keys 1–12 + reset key"},
+  {max:24, key:"TXA1.K24",  note:"Keys 1–24 + 2 reset keys"},
+  {max:48, key:"TXA1.K48",  note:"Keys 25–48 + 2 reset keys"},
+  {max:72, key:"TXA1.K72",  note:"Keys 49–72 + 2 reset keys"},
+  {max:96, key:"TXA1.K96",  note:"Keys 73–96 + 2 reset keys"},
+  {max:120,key:"TXA1.K120", note:"Keys 97–120 + 2 reset keys"},
+];
+
+// ============================================================
+// STATE
+// ============================================================
+let DB = {};   // editable databases
+let state = {};
+let lastCtrlResult = null;
+
+function initState() {
+  const saved = lsGet('bms_state');
+  state = saved || {
+    project:{name:'',location:'',engineer:'',date:''},
+    subLocations:[],
+    mode:'engineering'
+  };
+  const savedDB = lsGet('bms_db');
+  DB = savedDB || {
+    io: JSON.parse(JSON.stringify(DEFAULT_IO_DB)),
+    controllers: JSON.parse(JSON.stringify(DEFAULT_CONTROLLERS)),
+    txm: JSON.parse(JSON.stringify(DEFAULT_TXM))
+  };
+}
+
+function saveAll() {
+  lsSet('bms_state', state);
+  lsSet('bms_db', DB);
+}
+
+function lsGet(k) { try { const v=localStorage.getItem(k); return v?JSON.parse(v):null; } catch(e){return null;} }
+function lsSet(k,v) { try { localStorage.setItem(k,JSON.stringify(v)); } catch(e){} }
+function uid() { return Date.now().toString(36)+Math.random().toString(36).substr(2,5); }
+
+// ============================================================
+// TOAST
+// ============================================================
+function toast(msg, type='info') {
+  const tc=document.getElementById('toast-ct');
+  const t=document.createElement('div');
+  t.className=`toast ${type}`;
+  t.textContent=msg;
+  tc.appendChild(t);
+  setTimeout(()=>t.remove(),3200);
+}
+
+// ============================================================
+// MODAL SYSTEM
+// ============================================================
+let modalCallback = null;
+function openModal(title, bodyHTML, onSave) {
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalBody').innerHTML = bodyHTML;
+  modalCallback = onSave;
+  document.getElementById('modalOverlay').style.display = 'flex';
+}
+function closeModal() {
+  document.getElementById('modalOverlay').style.display = 'none';
+  modalCallback = null;
+}
+document.getElementById('modalCancel').addEventListener('click', closeModal);
+document.getElementById('modalOverlay').addEventListener('click', e => { if(e.target===document.getElementById('modalOverlay')) closeModal(); });
+document.getElementById('modalSave').addEventListener('click', () => { if(modalCallback) modalCallback(); });
+
+// ============================================================
+// NAV
+// ============================================================
+document.querySelectorAll('.nav-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('.module').forEach(m=>m.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById(tab.dataset.mod).classList.add('active');
+    if(tab.dataset.mod==='module1') renderAll();
+    if(tab.dataset.mod==='module3') renderDataManager();
+  });
+});
+
+// M1 section tabs
+document.querySelectorAll('.m1-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.m1-tab').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('.m1-section').forEach(s=>s.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById(tab.dataset.sec).classList.add('active');
+    if(tab.dataset.sec==='sec-summary') renderSummaryTable();
+  });
+});
+
+// DM tabs
+document.querySelectorAll('.dm-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.dm-tab').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('.dm-panel').forEach(p=>p.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById(tab.dataset.dm).classList.add('active');
+  });
+});
+
+// ============================================================
+// PROJECT
+// ============================================================
+document.getElementById('saveProjectBtn').addEventListener('click', () => {
+  state.project.name = document.getElementById('projName').value.trim();
+  state.project.location = document.getElementById('projLoc').value.trim();
+  state.project.engineer = document.getElementById('projEng').value.trim();
+  state.project.date = document.getElementById('projDate').value;
+  saveAll();
+  toast('Project saved!','success');
+});
+
+document.getElementById('clearAllBtn').addEventListener('click', () => {
+  if(!confirm('Clear ALL project data? This cannot be undone.')) return;
+  state = {project:{name:'',location:'',engineer:'',date:''},subLocations:[],mode:'engineering'};
+  saveAll();
+  ['projName','projLoc','projEng','projDate'].forEach(id => document.getElementById(id).value='');
+  renderAll();
+  toast('All project data cleared.','error');
+});
+
+// ============================================================
+// SUB-LOCATIONS
+// ============================================================
+document.getElementById('addSlBtn').addEventListener('click', () => {
+  const name = document.getElementById('slName').value.trim();
+  if(!name){toast('Enter a sub-location name.','error');return;}
+  if(state.subLocations.find(s=>s.name===name)){toast('Sub-location already exists.','error');return;}
+  state.subLocations.push({id:uid(),name,hasZones:false,zones:[],components:{}});
+  saveAll();
+  document.getElementById('slName').value='';
+  renderSubLocations();
+  renderSummaryTable();
+  toast(`Added: ${name}`,'success');
+});
+
+function renderAll() {
+  const p=state.project;
+  document.getElementById('projName').value=p.name||'';
+  document.getElementById('projLoc').value=p.location||'';
+  document.getElementById('projEng').value=p.engineer||'';
+  document.getElementById('projDate').value=p.date||'';
+  renderSubLocations();
+  renderSummaryTable();
+}
+
+function renderSubLocations() {
+  const ct=document.getElementById('slContainer');
+  ct.innerHTML='';
+  if(!state.subLocations.length){
+    ct.innerHTML='<div class="empty-state"><div class="icon">📍</div>No sub-locations yet. Add one above.</div>';
+    return;
+  }
+  state.subLocations.forEach(sl => ct.appendChild(buildSlCard(sl)));
+}
+
+function buildSlCard(sl) {
+  // Ensure backward compat: old SLs without hasZones
+  if(sl.hasZones===undefined) sl.hasZones=false;
+  if(!sl.zones) sl.zones=[];
+
+  const card=document.createElement('div');
+  card.className='subloc-card';
+  card.id=`slcard-${sl.id}`;
+
+  // ── Header ────────────────────────────────────────────
+  const hdr=document.createElement('div');
+  hdr.className='subloc-hdr';
+  hdr.innerHTML=`
+    <h3>📍 ${sl.name}</h3>
+    <div style="display:flex;gap:6px;">
+      <button class="btn btn-warning btn-sm" data-rename="${sl.id}">✏ Rename</button>
+      <button class="btn btn-danger btn-sm" data-del-sl="${sl.id}">🗑 Delete</button>
+    </div>`;
+  card.appendChild(hdr);
+
+  const body=document.createElement('div');
+  body.className='subloc-body';
+
+  // ── Has Zones? Dropdown ───────────────────────────────
+  const zoneBar=document.createElement('div');
+  zoneBar.className='sl-zone-bar';
+  zoneBar.innerHTML=`
+    <label>Has Zones?</label>
+    <select class="sl-zone-toggle" data-slid="${sl.id}">
+      <option value="no"  ${!sl.hasZones?'selected':''}>No — Direct IO</option>
+      <option value="yes" ${sl.hasZones?'selected':''}>Yes — Zone-wise IO</option>
+    </select>`;
+  body.appendChild(zoneBar);
+
+  // ── Content area (re-rendered on toggle) ──────────────
+  const contentArea=document.createElement('div');
+  contentArea.id=`sl-content-${sl.id}`;
+  body.appendChild(contentArea);
+
+  // ── Save row ──────────────────────────────────────────
+  const saveRow=document.createElement('div');
+  saveRow.className='btn-row';
+  saveRow.innerHTML=`<button class="btn btn-primary btn-sm" data-save-sl="${sl.id}">💾 Save</button>`;
+  body.appendChild(saveRow);
+  card.appendChild(body);
+
+  // Initial render of content
+  renderSlContent(sl, contentArea);
+
+  // ── Zone toggle event ────────────────────────────────
+  zoneBar.querySelector('.sl-zone-toggle').addEventListener('change', e => {
+    sl.hasZones = e.target.value === 'yes';
+    if(sl.hasZones && !sl.zones.length) {
+      sl.zones.push({id:uid(), name:'Zone 1', components:{}});
+    }
+    saveAll();
+    renderSlContent(sl, contentArea);
+    renderSummaryTable();
+  });
+
+  // ── Header events ────────────────────────────────────
+  hdr.querySelector('[data-del-sl]').addEventListener('click', () => {
+    if(!confirm(`Delete "${sl.name}" and all its data?`)) return;
+    state.subLocations=state.subLocations.filter(s=>s.id!==sl.id);
+    saveAll(); renderSubLocations(); renderSummaryTable();
+    toast(`Deleted: ${sl.name}`,'error');
+  });
+  hdr.querySelector('[data-rename]').addEventListener('click', () => {
+    openModal('Rename Sub-Location',
+      `<div class="form-group"><label>New Name</label><input class="form-control" id="m-slname" value="${sl.name}"/></div>`,
+      () => {
+        const n=document.getElementById('m-slname').value.trim();
+        if(!n){toast('Enter a name.','error');return;}
+        sl.name=n; saveAll(); renderSubLocations(); renderSummaryTable(); closeModal();
+        toast('Sub-location renamed.','success');
+      }
+    );
+  });
+  saveRow.querySelector('[data-save-sl]').addEventListener('click', () => {
+    saveAll(); renderSummaryTable(); toast(`Saved: ${sl.name}`,'success');
+  });
+  return card;
+}
+
+// ── Render the content area (NO_ZONE or ZONE mode) ─────
+function renderSlContent(sl, container) {
+  container.innerHTML='';
+  if(!sl.hasZones) {
+    // ── NO ZONE: direct comp grid + instances ──────────
+    buildCompSection(sl, sl, container);
+  } else {
+    // ── ZONE MODE: tabbed zones ─────────────────────────
+    if(!sl.zones.length) sl.zones.push({id:uid(),name:'Zone 1',components:{}});
+
+    // Zone tab row
+    const tabRow=document.createElement('div');
+    tabRow.className='zone-tabs-row';
+
+    const panelHolder=document.createElement('div');
+
+    // Render all zone tabs + panels
+    function rebuildZoneTabs() {
+      tabRow.innerHTML='';
+      panelHolder.innerHTML='';
+      sl.zones.forEach((zone,zi) => {
+        // Tab button
+        const tb=document.createElement('button');
+        tb.className='zone-tab-btn'+(zi===0?' active':'');
+        tb.dataset.zoneIdx=zi;
+        tb.innerHTML=`${zone.name} <span style="margin-left:5px;font-size:.65rem;opacity:.6;cursor:pointer;" data-del-zone="${zone.id}">✕</span>`;
+        tabRow.appendChild(tb);
+
+        // Panel
+        const panel=document.createElement('div');
+        panel.className='zone-panel'+(zi===0?' active':'');
+        panel.id=`zpanel-${sl.id}-${zone.id}`;
+
+        // Zone header with editable name
+        const zHdr=document.createElement('div');
+        zHdr.className='zone-hdr-row';
+        zHdr.innerHTML=`
+          <span style="font-family:var(--fm);font-size:.7rem;color:var(--ac4);letter-spacing:1px;text-transform:uppercase;">Zone Name:</span>
+          <input class="zone-name-edit" value="${zone.name}" data-zone-name="${zone.id}" placeholder="Zone name"/>`;
+        panel.appendChild(zHdr);
+
+        // Zone component grid + instances
+        buildCompSection(sl, zone, panel);
+        panelHolder.appendChild(panel);
+      });
+
+      // Add zone button
+      const addZBtn=document.createElement('button');
+      addZBtn.className='zone-add-btn';
+      addZBtn.textContent='+ Add Zone';
+      tabRow.appendChild(addZBtn);
+
+      // Tab click events
+      tabRow.querySelectorAll('.zone-tab-btn').forEach(btn => {
+        btn.addEventListener('click', e => {
+          if(e.target.dataset.delZone) return; // handled below
+          const idx=parseInt(btn.dataset.zoneIdx);
+          tabRow.querySelectorAll('.zone-tab-btn').forEach(b=>b.classList.remove('active'));
+          panelHolder.querySelectorAll('.zone-panel').forEach(p=>p.classList.remove('active'));
+          btn.classList.add('active');
+          panelHolder.querySelectorAll('.zone-panel')[idx]?.classList.add('active');
+        });
+      });
+
+      // Delete zone
+      tabRow.querySelectorAll('[data-del-zone]').forEach(x => {
+        x.addEventListener('click', e => {
+          e.stopPropagation();
+          const zid=x.dataset.delZone;
+          if(sl.zones.length<=1){toast('Cannot delete the last zone.','error');return;}
+          if(!confirm(`Delete this zone?`)) return;
+          sl.zones=sl.zones.filter(z=>z.id!==zid);
+          saveAll(); rebuildZoneTabs(); renderSummaryTable();
+          toast('Zone deleted.','error');
+        });
+      });
+
+      // Zone name edit
+      panelHolder.querySelectorAll('[data-zone-name]').forEach(inp => {
+        inp.addEventListener('input', () => {
+          const z=sl.zones.find(z=>z.id===inp.dataset.zoneName);
+          if(z){ z.name=inp.value; saveAll(); rebuildZoneTabs(); renderSummaryTable(); }
+        });
+      });
+
+      // Add zone
+      addZBtn.addEventListener('click', () => {
+        sl.zones.push({id:uid(), name:`Zone ${sl.zones.length+1}`, components:{}});
+        saveAll(); rebuildZoneTabs(); renderSummaryTable();
+        toast('Zone added.','success');
+      });
+    }
+
+    rebuildZoneTabs();
+    container.appendChild(tabRow);
+    container.appendChild(panelHolder);
+
+    // ── Zone IO Calculation Table (live) ─────────────────
+    const zoneCalcWrap = document.createElement('div');
+    zoneCalcWrap.className = 'zone-io-calc-wrap';
+    zoneCalcWrap.id = `zone-calc-${sl.id}`;
+    container.appendChild(zoneCalcWrap);
+    renderZoneCalcTable(sl, zoneCalcWrap);
+  }
+}
+
+// ── Render zone-wise IO summary table for a sub-location ──
+function renderZoneCalcTable(sl, container) {
+  container.innerHTML = '';
+  if(!sl.hasZones || !sl.zones.length) return;
+
+  const h4 = document.createElement('h4');
+  h4.textContent = 'Zone-wise IO Summary';
+  container.appendChild(h4);
+
+  // Build zone totals from collectRows
+  const allRows = collectRows();
+  const slRows  = allRows.filter(r => r.slId === sl.id);
+
+  // Aggregate per zone
+  const zoneMap = {};
+  sl.zones.forEach(z => { zoneMap[z.name] = {DI:0,DO:0,AI:0,AO:0}; });
+  slRows.forEach(r => {
+    if(r.zoneName && zoneMap[r.zoneName]) {
+      zoneMap[r.zoneName].DI += r.DI;
+      zoneMap[r.zoneName].DO += r.DO;
+      zoneMap[r.zoneName].AI += r.AI;
+      zoneMap[r.zoneName].AO += r.AO;
+    }
+  });
+
+  // Table
+  const wrap = document.createElement('div');
+  wrap.className = 'table-wrap';
+  const tbl = document.createElement('table');
+  tbl.innerHTML = `<thead><tr>
+    <th>Zone</th>
+    <th style="color:var(--ac);">DI</th>
+    <th style="color:var(--ac2);">DO</th>
+    <th style="color:var(--ac3);">AI</th>
+    <th style="color:var(--ac4);">AO</th>
+    <th>Total IO</th>
+  </tr></thead>`;
+  const tbody = document.createElement('tbody');
+  let slDI=0,slDO=0,slAI=0,slAO=0;
+  sl.zones.forEach(z => {
+    const t = zoneMap[z.name]||{DI:0,DO:0,AI:0,AO:0};
+    slDI+=t.DI; slDO+=t.DO; slAI+=t.AI; slAO+=t.AO;
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><span class="chip" style="color:var(--ac4);border-color:rgba(191,95,255,.3);">${z.name}</span></td>
+      <td class="mono" style="color:var(--ac);">${t.DI}</td>
+      <td class="mono" style="color:var(--ac2);">${t.DO}</td>
+      <td class="mono" style="color:var(--ac3);">${t.AI}</td>
+      <td class="mono" style="color:var(--ac4);">${t.AO}</td>
+      <td class="mono" style="font-weight:700;">${t.DI+t.DO+t.AI+t.AO}</td>`;
+    tbody.appendChild(tr);
+  });
+  // Sub-location total row
+  const tfootEl = document.createElement('tfoot');
+  tfootEl.innerHTML = `<tr style="background:var(--bg2);">
+    <td style="font-family:var(--fm);font-size:.68rem;color:var(--tm);letter-spacing:1px;">SUB-LOC TOTAL</td>
+    <td class="mono" style="color:var(--ac);font-weight:700;">${slDI}</td>
+    <td class="mono" style="color:var(--ac2);font-weight:700;">${slDO}</td>
+    <td class="mono" style="color:var(--ac3);font-weight:700;">${slAI}</td>
+    <td class="mono" style="color:var(--ac4);font-weight:700;">${slAO}</td>
+    <td class="mono" style="font-weight:700;">${slDI+slDO+slAI+slAO}</td>
+  </tr>`;
+  tbl.appendChild(tbody);
+  tbl.appendChild(tfootEl);
+  wrap.appendChild(tbl);
+  container.appendChild(wrap);
+
+  // Mini totals chips
+  const chips = document.createElement('div');
+  chips.className = 'zone-totals-mini';
+  chips.style.marginTop = '10px';
+  chips.innerHTML = `
+    <div class="zone-tot-chip di"><span class="ztk">DI</span><span class="ztv">${slDI}</span></div>
+    <div class="zone-tot-chip do-c"><span class="ztk">DO</span><span class="ztv">${slDO}</span></div>
+    <div class="zone-tot-chip ai"><span class="ztk">AI</span><span class="ztv">${slAI}</span></div>
+    <div class="zone-tot-chip ao"><span class="ztk">AO</span><span class="ztv">${slAO}</span></div>
+    <div class="zone-tot-chip tot" style="margin-left:auto;"><span class="ztk">Total</span><span class="ztv">${slDI+slDO+slAI+slAO}</span></div>`;
+  container.appendChild(chips);
+}
+
+// ── Build component grid + instances for a context (sl or zone) ─
+function buildCompSection(sl, ctx, container) {
+  const COMP_ICONS={AHU:'AHU','Cooling Tower':'CT',Pump:'PMP',Chiller:'CH'};
+
+  const compLabel=document.createElement('div');
+  compLabel.style.cssText='font-family:var(--fm);font-size:.68rem;color:var(--tm);letter-spacing:1px;margin-bottom:9px;text-transform:uppercase;';
+  compLabel.textContent='Select Components & Quantities:';
+  container.appendChild(compLabel);
+
+  const compGrid=document.createElement('div');
+  compGrid.className='comp-grid';
+
+  // ctx is either sl (no-zone) or a zone object — both have .components
+  if(!ctx.components) ctx.components={};
+
+  Object.keys(DB.io).forEach(comp => {
+    const data=ctx.components[comp]||{selected:false,qty:1};
+    const item=document.createElement('div');
+    item.className='comp-item'+(data.selected?' selected':'');
+    item.innerHTML=`
+      <div class="comp-abbr">${COMP_ICONS[comp]||comp.slice(0,3).toUpperCase()}</div>
+      <div class="comp-info">
+        <div class="comp-name">${comp}</div>
+        <div class="comp-qty">
+          <span style="font-family:var(--fm);font-size:.65rem;color:var(--tm);">QTY:</span>
+          <input type="number" min="1" max="99" value="${data.qty||1}" class="qty-inp" onclick="event.stopPropagation()"/>
+        </div>
+      </div>`;
+    compGrid.appendChild(item);
+  });
+  container.appendChild(compGrid);
+
+  const instSec=document.createElement('div');
+  // unique id using ctx.id (works for both sl and zone)
+  instSec.id=`inst-${ctx.id}`;
+  container.appendChild(instSec);
+
+  renderInstances(ctx, instSec, sl.id);
+
+  // comp click
+  compGrid.querySelectorAll('.comp-item').forEach((item,ci) => {
+    const comp=Object.keys(DB.io)[ci];
+    item.addEventListener('click', e => {
+      if(e.target.classList.contains('qty-inp')) return;
+      if(!ctx.components[comp]) ctx.components[comp]={selected:false,qty:1};
+      ctx.components[comp].selected=!ctx.components[comp].selected;
+      saveAll(); item.classList.toggle('selected');
+      renderInstances(ctx, instSec, sl.id);
+    });
+  });
+  compGrid.querySelectorAll('.qty-inp').forEach((inp,ci) => {
+    const comp=Object.keys(DB.io)[ci];
+    inp.addEventListener('change', () => {
+      if(!ctx.components[comp]) ctx.components[comp]={selected:false,qty:1};
+      ctx.components[comp].qty=parseInt(inp.value)||1;
+      saveAll();
+      renderInstances(ctx, instSec, sl.id);
+    });
+  });
+}
+
+// ctx = sl (no-zone) or zone object; slId = parent SL id (for summary refresh)
+function renderInstances(ctx, container, slId) {
+  container.innerHTML='';
+  const sel=Object.entries(ctx.components||{}).filter(([,v])=>v.selected);
+  if(!sel.length) return;
+  sel.forEach(([comp,data]) => {
+    const qty=data.qty||1;
+    const grp=document.createElement('div');
+    grp.className='inst-group';
+    const gt=document.createElement('div');
+    gt.className='inst-group-title';
+    gt.textContent=`${comp} — ${qty} Unit${qty>1?'s':''}`;
+    grp.appendChild(gt);
+    for(let i=1;i<=qty;i++){
+      const instKey=`${comp}-${i}`;
+      const selDescs=(data.instances&&data.instances[instKey])||[];
+      const row=document.createElement('div');
+      row.className='inst-row';
+      const nm=document.createElement('div');
+      nm.className='inst-name';
+      nm.textContent=instKey;
+      row.appendChild(nm);
+
+      // select all
+      const saWrap=document.createElement('div');
+      saWrap.style.cssText='width:100%;display:flex;align-items:center;gap:8px;margin-bottom:4px;';
+      const saId=`sa-${ctx.id}-${instKey}`;
+      const allDescs=(DB.io[comp]||[]).map(e=>e.desc);
+      saWrap.innerHTML=`<input type="checkbox" id="${saId}" ${selDescs.length===allDescs.length&&allDescs.length>0?'checked':''}/><label for="${saId}" style="font-family:var(--fm);font-size:.68rem;color:var(--tm);cursor:pointer;">Select All</label>`;
+      row.appendChild(saWrap);
+
+      const dg=document.createElement('div');
+      dg.className='desc-grid';
+      (DB.io[comp]||[]).forEach(entry => {
+        const isSel=selDescs.includes(entry.desc);
+        const di=document.createElement('div');
+        di.className='desc-item'+(isSel?' selected':'');
+        const pills=[];
+        if(entry.DI) pills.push('<span class="io-pill di">DI</span>');
+        if(entry.DO) pills.push('<span class="io-pill do-p">DO</span>');
+        if(entry.AI) pills.push('<span class="io-pill ai">AI</span>');
+        if(entry.AO) pills.push('<span class="io-pill ao">AO</span>');
+        di.innerHTML=`<div class="desc-chk">${isSel?'✓':''}</div><span>${entry.desc}</span><div class="io-pills">${pills.join('')}</div>`;
+        di.addEventListener('click',()=>toggleDesc(ctx,comp,instKey,entry.desc,di,container,slId));
+        dg.appendChild(di);
+      });
+      row.appendChild(dg);
+      grp.appendChild(row);
+
+      saWrap.querySelector('input').addEventListener('change', e => {
+        if(!ctx.components[comp].instances) ctx.components[comp].instances={};
+        ctx.components[comp].instances[instKey]=e.target.checked?[...allDescs]:[];
+        saveAll();
+        renderInstances(ctx, container, slId);
+      });
+    }
+    container.appendChild(grp);
+  });
+}
+
+function toggleDesc(ctx,comp,instKey,desc,el,container,slId) {
+  if(!ctx.components[comp].instances) ctx.components[comp].instances={};
+  if(!ctx.components[comp].instances[instKey]) ctx.components[comp].instances[instKey]=[];
+  const arr=ctx.components[comp].instances[instKey];
+  const idx=arr.indexOf(desc);
+  if(idx===-1){arr.push(desc);el.classList.add('selected');el.querySelector('.desc-chk').textContent='✓';}
+  else{arr.splice(idx,1);el.classList.remove('selected');el.querySelector('.desc-chk').textContent='';}
+  saveAll();
+}
+
+// ============================================================
+// IO SUMMARY TABLE
+// ============================================================
+function collectRows() {
+  const rows=[];
+  state.subLocations.forEach(sl => {
+    if(sl.hasZones && sl.zones && sl.zones.length) {
+      // ZONE MODE: iterate each zone's components
+      sl.zones.forEach(zone => {
+        Object.entries(zone.components||{}).forEach(([comp,data]) => {
+          if(!data.selected) return;
+          for(let i=1;i<=(data.qty||1);i++){
+            const instKey=`${comp}-${i}`;
+            const descs=(data.instances&&data.instances[instKey])||[];
+            descs.forEach(desc => {
+              const entry=(DB.io[comp]||[]).find(e=>e.desc===desc);
+              if(entry) rows.push({
+                slId:sl.id, slName:sl.name,
+                zoneName:zone.name,          // zone name for display
+                comp, instance:instKey, desc,
+                DI:entry.DI, DO:entry.DO, AI:entry.AI, AO:entry.AO,
+                conclus:entry.conclus||'', remark:entry.remark||''
+              });
+            });
+          }
+        });
+      });
+    } else {
+      // NO ZONE MODE: use sl.components directly (zone = '' / blank)
+      Object.entries(sl.components||{}).forEach(([comp,data]) => {
+        if(!data.selected) return;
+        for(let i=1;i<=(data.qty||1);i++){
+          const instKey=`${comp}-${i}`;
+          const descs=(data.instances&&data.instances[instKey])||[];
+          descs.forEach(desc => {
+            const entry=(DB.io[comp]||[]).find(e=>e.desc===desc);
+            if(entry) rows.push({
+              slId:sl.id, slName:sl.name,
+              zoneName:'',                   // no zone
+              comp, instance:instKey, desc,
+              DI:entry.DI, DO:entry.DO, AI:entry.AI, AO:entry.AO,
+              conclus:entry.conclus||'', remark:entry.remark||''
+            });
+          });
+        }
+      });
+    }
+  });
+  return rows;
+}
+
+function getTotals() {
+  return collectRows().reduce((a,r)=>({DI:a.DI+r.DI,DO:a.DO+r.DO,AI:a.AI+r.AI,AO:a.AO+r.AO}),{DI:0,DO:0,AI:0,AO:0});
+}
+
+// ── helper: build one IO table into a container ─────────────
+function buildIoTable(rows, container, globalOffset) {
+  const off = globalOffset||0;
+  if(!rows.length){
+    container.innerHTML='<div class="empty-state"><div class="icon">📋</div>No IO points configured.</div>';
+    return {DI:0,DO:0,AI:0,AO:0};
+  }
+  let di=0,doo=0,ai=0,ao=0;
+  const wrap=document.createElement('div'); wrap.className='table-wrap';
+  const tbl=document.createElement('table');
+  tbl.innerHTML=`<thead><tr>
+    <th>#</th><th>Sub-Location</th><th>Zone</th><th>Component</th><th>Instance</th>
+    <th>Description</th><th>DI</th><th>DO</th><th>AI</th><th>AO</th>
+    <th>Conclus</th><th>Remarks</th><th>Actions</th>
+  </tr></thead>`;
+  const tbody=document.createElement('tbody');
+  rows.forEach((r,idx)=>{
+    const tr=document.createElement('tr');
+    const badge=r.conclus?`<span class="badge badge-${r.conclus.toLowerCase()}">${r.conclus}</span>`:'';
+    const zoneCell = r.zoneName
+      ? `<td><span class="chip" style="color:var(--ac4);border-color:rgba(191,95,255,.3);">${r.zoneName}</span></td>`
+      : `<td class="mono" style="color:var(--tm);">—</td>`;
+    tr.innerHTML=`
+      <td class="mono">${off+idx+1}</td>
+      <td>${r.slName}</td>${zoneCell}<td>${r.comp}</td><td class="mono">${r.instance}</td><td>${r.desc}</td>
+      <td class="center">${r.DI?`<span class="badge badge-di">${r.DI}</span>`:'-'}</td>
+      <td class="center">${r.DO?`<span class="badge badge-do">${r.DO}</span>`:'-'}</td>
+      <td class="center">${r.AI?`<span class="badge badge-ai">${r.AI}</span>`:'-'}</td>
+      <td class="center">${r.AO?`<span class="badge badge-ao">${r.AO}</span>`:'-'}</td>
+      <td class="center">${badge}</td>
+      <td class="remarks">${r.remark}</td>
+      <td><div class="row-actions">
+        <button class="act-btn del" data-row-del="${idx}">🗑</button>
+      </div></td>`;
+    tbody.appendChild(tr);
+    di+=r.DI; doo+=r.DO; ai+=r.AI; ao+=r.AO;
+  });
+  // foot
+  const tfoot=document.createElement('tfoot');
+  tfoot.innerHTML=`<tr>
+    <td colspan="6" style="color:var(--tm);font-family:var(--fm);font-size:.68rem;letter-spacing:1px;">TOTAL</td>
+    <td style="color:var(--ac);font-family:var(--fm);">${di}</td>
+    <td style="color:var(--ac2);font-family:var(--fm);">${doo}</td>
+    <td style="color:var(--ac3);font-family:var(--fm);">${ai}</td>
+    <td style="color:var(--ac4);font-family:var(--fm);">${ao}</td>
+    <td colspan="3"></td>
+  </tr>`;
+  tbl.appendChild(tbody); tbl.appendChild(tfoot);
+  wrap.appendChild(tbl); container.appendChild(wrap);
+  // delete handlers — works for both zone and no-zone rows
+  tbody.querySelectorAll('[data-row-del]').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const i=parseInt(btn.dataset.rowDel);
+      const r=rows[i];
+      const sl=state.subLocations.find(s=>s.id===r.slId);
+      if(!sl) return;
+      // Find the right context (zone or sl) and remove the desc
+      if(sl.hasZones && sl.zones && r.zoneName) {
+        const zone = sl.zones.find(z=>z.name===r.zoneName);
+        if(zone && zone.components[r.comp]?.instances?.[r.instance]){
+          const arr=zone.components[r.comp].instances[r.instance];
+          const j=arr.indexOf(r.desc); if(j>-1) arr.splice(j,1);
+        }
+      } else {
+        if(sl.components[r.comp]?.instances?.[r.instance]){
+          const arr=sl.components[r.comp].instances[r.instance];
+          const j=arr.indexOf(r.desc); if(j>-1) arr.splice(j,1);
+        }
+      }
+      saveAll(); renderSummaryTable();
+      toast('Row deleted.','error');
+    });
+  });
+  return {DI:di,DO:doo,AI:ai,AO:ao};
+}
+
+function renderSummaryTable() {
+  const allRows=collectRows();
+  // ── Combined tab ─────────────────────────────────────────
+  const combBody=document.getElementById('ioTbody');
+  combBody.innerHTML='';
+  const combContainer=document.getElementById('sum-combined');
+  // clear old table except totals-bar
+  const oldWrap=combContainer.querySelector('.table-wrap');
+  if(oldWrap) oldWrap.remove();
+  const combDiv=document.createElement('div');
+  combContainer.appendChild(combDiv);
+  const tot=buildIoTable(allRows, combDiv);
+  // move table wrap up
+  const tbl=combDiv.querySelector('.table-wrap');
+  if(tbl){combContainer.appendChild(tbl);combDiv.remove();}
+
+  // update global totals bar
+  document.getElementById('tot-di').textContent=tot.DI;
+  document.getElementById('tot-do').textContent=tot.DO;
+  document.getElementById('tot-ai').textContent=tot.AI;
+  document.getElementById('tot-ao').textContent=tot.AO;
+  document.getElementById('tot-total').textContent=tot.DI+tot.DO+tot.AI+tot.AO;
+  // dummy foot ids for compat
+  ['di','do','ai','ao'].forEach(k=>{const el=document.getElementById('foot-'+k);if(el)el.textContent=tot[k.toUpperCase()];});
+
+  // ── Per sub-location tabs ─────────────────────────────────
+  const slTabsEl=document.getElementById('sum-sl-tabs');
+  const slPanelsEl=document.getElementById('sum-sl-panels');
+  slTabsEl.innerHTML=''; slPanelsEl.innerHTML='';
+
+  const slNames=[...new Set(allRows.map(r=>r.slName))];
+  slNames.forEach(slName=>{
+    const slRows=allRows.filter(r=>r.slName===slName);
+    const id='sum-sl-'+slName.replace(/[^a-z0-9]/gi,'_');
+    // tab button
+    const btn=document.createElement('button');
+    btn.className='sum-tab'; btn.dataset.sum=id; btn.textContent=slName;
+    slTabsEl.appendChild(btn);
+    // panel
+    const panel=document.createElement('div');
+    panel.className='sum-panel'; panel.id=id;
+    // mini totals bar
+    const slTot=slRows.reduce((a,r)=>({DI:a.DI+r.DI,DO:a.DO+r.DO,AI:a.AI+r.AI,AO:a.AO+r.AO}),{DI:0,DO:0,AI:0,AO:0});
+    panel.innerHTML=`
+      <div class="sl-totals">
+        <div class="sl-tot-item di"><span class="k">DI</span><span class="v">${slTot.DI}</span></div>
+        <div class="sl-tot-item do-t"><span class="k">DO</span><span class="v">${slTot.DO}</span></div>
+        <div class="sl-tot-item ai"><span class="k">AI</span><span class="v">${slTot.AI}</span></div>
+        <div class="sl-tot-item ao"><span class="k">AO</span><span class="v">${slTot.AO}</span></div>
+        <div class="sl-tot-item" style="margin-left:auto;"><span class="k">TOTAL</span><span class="v" style="color:var(--tp);">${slTot.DI+slTot.DO+slTot.AI+slTot.AO}</span></div>
+      </div>`;
+    const tblDiv=document.createElement('div');
+    panel.appendChild(tblDiv);
+    slPanelsEl.appendChild(panel);
+    buildIoTable(slRows, tblDiv);
+  });
+
+  // Sum tab click handling (combined + per-sl)
+  document.querySelectorAll('.sum-tab').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      document.querySelectorAll('.sum-tab').forEach(b=>b.classList.remove('active'));
+      document.querySelectorAll('.sum-panel').forEach(p=>p.classList.remove('active'));
+      btn.classList.add('active');
+      const target=document.getElementById(btn.dataset.sum);
+      if(target) target.classList.add('active');
+    });
+  });
+}
+
+// EXPORT IO SUMMARY
+document.getElementById('exportIoBtn').addEventListener('click', exportIoSummary);
+function exportIoSummary() {
+  const rows=collectRows();
+  if(!rows.length){toast('No data to export.','error');return;}
+  const wb=XLSX.utils.book_new();
+  const p=state.project;
+  const HDR=['#','Sub-Location','Zone','Component','Instance','Description','DI','DO','AI','AO','Conclus','Remarks'];
+  const COLS=[4,18,14,14,12,42,5,5,5,5,9,28].map(w=>({wch:w}));
+
+  // Sheet 1: Combined IO Summary
+  const data=[HDR];
+  let tot={DI:0,DO:0,AI:0,AO:0};
+  rows.forEach((r,i)=>{
+    data.push([i+1,r.slName,r.zoneName||'',r.comp,r.instance,r.desc,r.DI||'',r.DO||'',r.AI||'',r.AO||'',r.conclus||'',r.remark||'']);
+    tot.DI+=r.DI;tot.DO+=r.DO;tot.AI+=r.AI;tot.AO+=r.AO;
+  });
+  data.push(['','','','','','TOTAL',tot.DI,tot.DO,tot.AI,tot.AO,'','']);
+  const ws=XLSX.utils.aoa_to_sheet(data);
+  ws['!cols']=COLS;
+  XLSX.utils.book_append_sheet(wb,ws,'Combined IO Summary');
+
+  // One sheet per sub-location
+  const slNames=[...new Set(rows.map(r=>r.slName))];
+  slNames.forEach(slName=>{
+    const slRows=rows.filter(r=>r.slName===slName);
+    const slData=[HDR];
+    let slTot={DI:0,DO:0,AI:0,AO:0};
+    slRows.forEach((r,i)=>{
+      slData.push([i+1,r.slName,r.zoneName||'',r.comp,r.instance,r.desc,r.DI||'',r.DO||'',r.AI||'',r.AO||'',r.conclus||'',r.remark||'']);
+      slTot.DI+=r.DI;slTot.DO+=r.DO;slTot.AI+=r.AI;slTot.AO+=r.AO;
+    });
+    slData.push(['','','','','','TOTAL',slTot.DI,slTot.DO,slTot.AI,slTot.AO,'','']);
+    const slWs=XLSX.utils.aoa_to_sheet(slData);
+    slWs['!cols']=COLS;
+    // Sheet name max 31 chars, strip invalid chars
+    const sheetName=slName.replace(/[\/:*?[\]]/g,'').slice(0,31);
+    XLSX.utils.book_append_sheet(wb,slWs,sheetName);
+  });
+
+  // IO Totals per sub-location sheet
+  const totSheet=[['Sub-Location','DI','DO','AI','AO','Total IO']];
+  slNames.forEach(slName=>{
+    const slRows=rows.filter(r=>r.slName===slName);
+    const t=slRows.reduce((a,r)=>({DI:a.DI+r.DI,DO:a.DO+r.DO,AI:a.AI+r.AI,AO:a.AO+r.AO}),{DI:0,DO:0,AI:0,AO:0});
+    totSheet.push([slName,t.DI,t.DO,t.AI,t.AO,t.DI+t.DO+t.AI+t.AO]);
+  });
+  totSheet.push(['GRAND TOTAL',tot.DI,tot.DO,tot.AI,tot.AO,tot.DI+tot.DO+tot.AI+tot.AO]);
+  const totWs=XLSX.utils.aoa_to_sheet(totSheet);
+  totWs['!cols']=[{wch:22},{wch:7},{wch:7},{wch:7},{wch:7},{wch:10}];
+  XLSX.utils.book_append_sheet(wb,totWs,'Totals by Sub-Location');
+
+  // Project Info
+  const info=[
+    ['BMS Engineering Suite — IO Summary'],[''],
+    ['Project',p.name],['Location',p.location],['Engineer',p.engineer],['Date',p.date],
+    ['Generated',new Date().toLocaleString()],[''],
+    ['Total DI',tot.DI],['Total DO',tot.DO],['Total AI',tot.AI],['Total AO',tot.AO],
+    ['Total Physical IO',tot.DI+tot.DO+tot.AI+tot.AO]
+  ];
+  const infoWs=XLSX.utils.aoa_to_sheet(info);
+  infoWs['!cols']=[{wch:20},{wch:40}];
+  XLSX.utils.book_append_sheet(wb,infoWs,'Project Info');
+
+  XLSX.writeFile(wb,`IO_Summary_${p.name||'BMS'}_${new Date().toISOString().slice(0,10)}.xlsx`);
+  toast(`IO Summary exported! (${slNames.length+2} sheets)`,'success');
+}
+
+// ============================================================
+// ZONE IO EXCEL EXPORT (Enhanced — Zone IO Sheet + Summary)
+// ============================================================
+document.getElementById('exportZoneExcelBtn').addEventListener('click', exportZoneIoExcel);
+
+function exportZoneIoExcel() {
+  const rows = collectRows();
+  if(!rows.length){toast('No data to export.','error');return;}
+  const p = state.project;
+  const wb = XLSX.utils.book_new();
+
+  // ── SHEET 1: Zone IO Data ────────────────────────────
+  const zoneHdr = ['Sub-Location','Zone','DI','DO','AI','AO','Total IO'];
+  const zoneData = [zoneHdr];
+
+  // Build per zone aggregates
+  const slZoneMap = {}; // slName → { zoneName → {DI,DO,AI,AO} }
+  const slTotMap  = {}; // slName → {DI,DO,AI,AO}
+  const projTot   = {DI:0,DO:0,AI:0,AO:0};
+
+  rows.forEach(r => {
+    const sl = r.slName;
+    const zn = r.zoneName || '(No Zone)';
+    if(!slZoneMap[sl]) slZoneMap[sl] = {};
+    if(!slZoneMap[sl][zn]) slZoneMap[sl][zn] = {DI:0,DO:0,AI:0,AO:0};
+    if(!slTotMap[sl])  slTotMap[sl] = {DI:0,DO:0,AI:0,AO:0};
+    ['DI','DO','AI','AO'].forEach(k=>{
+      slZoneMap[sl][zn][k] += r[k]||0;
+      slTotMap[sl][k]       += r[k]||0;
+      projTot[k]             += r[k]||0;
+    });
+  });
+
+  // Remove double counting (rows already iterated per zone)
+  // Rebuild slTotMap cleanly
+  Object.keys(slTotMap).forEach(sl=>{slTotMap[sl]={DI:0,DO:0,AI:0,AO:0};});
+  Object.keys(slZoneMap).forEach(sl=>{
+    Object.values(slZoneMap[sl]).forEach(zt=>{
+      ['DI','DO','AI','AO'].forEach(k=>slTotMap[sl][k]+=zt[k]);
+    });
+  });
+  const projTotClean={DI:0,DO:0,AI:0,AO:0};
+  Object.values(slTotMap).forEach(t=>['DI','DO','AI','AO'].forEach(k=>projTotClean[k]+=t[k]));
+
+  Object.entries(slZoneMap).forEach(([sl, zones])=>{
+    Object.entries(zones).forEach(([zn, t])=>{
+      zoneData.push([sl, zn, t.DI, t.DO, t.AI, t.AO, t.DI+t.DO+t.AI+t.AO]);
+    });
+    // Sub-loc subtotal row
+    const st = slTotMap[sl];
+    zoneData.push(['','↳ '+sl+' TOTAL', st.DI, st.DO, st.AI, st.AO, st.DI+st.DO+st.AI+st.AO]);
+    zoneData.push([]); // blank separator
+  });
+  zoneData.push(['PROJECT TOTAL','', projTotClean.DI, projTotClean.DO, projTotClean.AI, projTotClean.AO,
+    projTotClean.DI+projTotClean.DO+projTotClean.AI+projTotClean.AO]);
+
+  const ws1 = XLSX.utils.aoa_to_sheet(zoneData);
+  ws1['!cols'] = [22,20,8,8,8,8,10].map(w=>({wch:w}));
+  XLSX.utils.book_append_sheet(wb, ws1, 'Zone IO Data');
+
+  // ── SHEET 2: Sub-location Summary ───────────────────
+  const sumHdr = ['Sub-Location','DI','DO','AI','AO','Total IO'];
+  const sumData = [sumHdr];
+  Object.entries(slTotMap).forEach(([sl,t])=>{
+    sumData.push([sl, t.DI, t.DO, t.AI, t.AO, t.DI+t.DO+t.AI+t.AO]);
+  });
+  sumData.push([]);
+  sumData.push(['PROJECT TOTAL', projTotClean.DI, projTotClean.DO, projTotClean.AI, projTotClean.AO,
+    projTotClean.DI+projTotClean.DO+projTotClean.AI+projTotClean.AO]);
+  const ws2 = XLSX.utils.aoa_to_sheet(sumData);
+  ws2['!cols'] = [24,8,8,8,8,10].map(w=>({wch:w}));
+  XLSX.utils.book_append_sheet(wb, ws2, 'Sub-Location Summary');
+
+  // ── SHEET 3: Full IO Detail ──────────────────────────
+  const detHdr = ['#','Sub-Location','Zone','Component','Instance','Description','DI','DO','AI','AO','Conclus','Remarks'];
+  const detData = [detHdr];
+  rows.forEach((r,i)=>detData.push([i+1,r.slName,r.zoneName||'',r.comp,r.instance,r.desc,
+    r.DI||'',r.DO||'',r.AI||'',r.AO||'',r.conclus||'',r.remark||'']));
+  const ws3 = XLSX.utils.aoa_to_sheet(detData);
+  ws3['!cols'] = [4,20,14,14,12,42,5,5,5,5,9,28].map(w=>({wch:w}));
+  XLSX.utils.book_append_sheet(wb, ws3, 'Full IO Detail');
+
+  // ── SHEET 4: Project Info ────────────────────────────
+  const infoData = [
+    ['BMS Engineering Suite — IO Summary Report'], [''],
+    ['Project', p.name||'—'], ['Location', p.location||'—'],
+    ['Engineer', p.engineer||'—'], ['Date', p.date||'—'],
+    ['Generated', new Date().toLocaleString()], [''],
+    ['Total DI', projTotClean.DI], ['Total DO', projTotClean.DO],
+    ['Total AI', projTotClean.AI], ['Total AO', projTotClean.AO],
+    ['Total Physical IO', projTotClean.DI+projTotClean.DO+projTotClean.AI+projTotClean.AO],
+  ];
+  const ws4 = XLSX.utils.aoa_to_sheet(infoData);
+  ws4['!cols'] = [{wch:22},{wch:40}];
+  XLSX.utils.book_append_sheet(wb, ws4, 'Project Info');
+
+  XLSX.writeFile(wb, `Zone_IO_${p.name||'BMS'}_${new Date().toISOString().slice(0,10)}.xlsx`);
+  toast('Zone IO Excel exported (4 sheets)!','success');
+}
+
+// ============================================================
+// PDF REPORT GENERATION
+// ============================================================
+document.getElementById('generatePdfBtn').addEventListener('click', generatePdfReport);
+
+function generatePdfReport() {
+  if(typeof window.jspdf === 'undefined' && typeof jspdf === 'undefined') {
+    toast('PDF library loading… please try again in a moment.','error');
+    return;
+  }
+  const rows = collectRows();
+  if(!rows.length){toast('No IO data to generate report.','error');return;}
+
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ orientation:'portrait', unit:'mm', format:'a4' });
+  const p   = state.project;
+  const pw  = doc.internal.pageSize.getWidth();
+
+  // ── Colours ──────────────────────────────────────────
+  const C = {
+    navy:    [6,  11, 24],
+    dark:    [13, 22, 40],
+    accent:  [0,  212,255],
+    text:    [232,244,253],
+    muted:   [122,163,200],
+    white:   [255,255,255],
+    orange:  [255,107,53],
+    green:   [57, 200, 80],
+    purple:  [160,90, 220],
+    warn:    [255,200,50],
+    danger:  [255,60, 80],
+  };
+
+  let y = 0;
+
+  function addPage() {
+    doc.addPage();
+    y = 18;
+    // header bar
+    doc.setFillColor(...C.dark);
+    doc.rect(0,0,pw,12,'F');
+    doc.setFontSize(7); doc.setTextColor(...C.muted);
+    doc.text('BMS Engineering Suite', 10, 7);
+    doc.text(`${p.name||'BMS Project'} — Confidential`, pw-10, 7, {align:'right'});
+  }
+
+  function checkPageBreak(needed) {
+    if(y + needed > 275) { addPage(); return true; }
+    return false;
+  }
+
+  function sectionTitle(title) {
+    checkPageBreak(14);
+    doc.setFillColor(...C.dark);
+    doc.roundedRect(10, y, pw-20, 9, 1.5, 1.5, 'F');
+    doc.setDrawColor(...C.accent);
+    doc.setLineWidth(0.5);
+    doc.line(10, y, 10, y+9);
+    doc.setFontSize(9); doc.setFont('helvetica','bold');
+    doc.setTextColor(...C.accent);
+    doc.text(title.toUpperCase(), 14, y+6);
+    y += 13;
+  }
+
+  function kvRow(label, value, indent) {
+    checkPageBreak(7);
+    doc.setFontSize(8); doc.setFont('helvetica','normal');
+    doc.setTextColor(...C.muted);
+    doc.text(label + ':', (indent||10), y+4);
+    doc.setTextColor(...C.text);
+    doc.text(String(value||'—'), 65, y+4);
+    y += 6;
+  }
+
+  // ── COVER PAGE ───────────────────────────────────────
+  // Background
+  doc.setFillColor(...C.navy);
+  doc.rect(0,0,pw,297,'F');
+
+  // Top accent bar
+  doc.setFillColor(...C.accent);
+  doc.rect(0,0,pw,2,'F');
+
+  // Logo area
+  doc.setFillColor(...C.dark);
+  doc.roundedRect(10, 14, pw-20, 40, 2, 2, 'F');
+  doc.setFontSize(22); doc.setFont('helvetica','bold');
+  doc.setTextColor(...C.accent);
+  doc.text('BMS Engineering Suite', pw/2, 30, {align:'center'});
+  doc.setFontSize(10); doc.setFont('helvetica','normal');
+  doc.setTextColor(...C.muted);
+  doc.text('IO Summary & Controller Selection Report', pw/2, 40, {align:'center'});
+  doc.setFontSize(8);
+  doc.text('Zone-level Intelligence · Excel Reporting · BOQ Output', pw/2, 48, {align:'center'});
+
+  // Project info box
+  doc.setFillColor(...C.dark);
+  doc.roundedRect(10, 64, pw-20, 58, 2, 2, 'F');
+  doc.setDrawColor(...C.accent[0],C.accent[1],C.accent[2]);
+  doc.setLineWidth(0.3);
+  doc.roundedRect(10, 64, pw-20, 58, 2, 2, 'S');
+
+  const infoItems = [
+    ['Project Name', p.name||'—'],
+    ['Location',     p.location||'—'],
+    ['Engineer',     p.engineer||'—'],
+    ['Date',         p.date||'—'],
+    ['Generated',    new Date().toLocaleDateString()],
+  ];
+  let iy = 74;
+  infoItems.forEach(([k,v]) => {
+    doc.setFontSize(8); doc.setFont('helvetica','bold');
+    doc.setTextColor(...C.muted);
+    doc.text(k + ':', 20, iy);
+    doc.setFont('helvetica','normal');
+    doc.setTextColor(...C.text);
+    doc.text(String(v), 70, iy);
+    iy += 9;
+  });
+
+  // Summary chips on cover
+  const allRows = collectRows();
+  const grandTot = allRows.reduce((a,r)=>({DI:a.DI+r.DI,DO:a.DO+r.DO,AI:a.AI+r.AI,AO:a.AO+r.AO}),{DI:0,DO:0,AI:0,AO:0});
+  const chipData = [
+    ['DI', grandTot.DI, C.accent],
+    ['DO', grandTot.DO, C.orange],
+    ['AI', grandTot.AI, C.green],
+    ['AO', grandTot.AO, C.purple],
+    ['Total', grandTot.DI+grandTot.DO+grandTot.AI+grandTot.AO, C.white],
+  ];
+  const cw = (pw-20)/chipData.length;
+  let cx = 10;
+  chipData.forEach(([label, val, col]) => {
+    doc.setFillColor(...C.navy);
+    doc.roundedRect(cx+1, 133, cw-2, 24, 2, 2, 'F');
+    doc.setDrawColor(...col);
+    doc.setLineWidth(0.4);
+    doc.roundedRect(cx+1, 133, cw-2, 24, 2, 2, 'S');
+    doc.setFontSize(14); doc.setFont('helvetica','bold');
+    doc.setTextColor(...col);
+    doc.text(String(val), cx+cw/2, 143, {align:'center'});
+    doc.setFontSize(7); doc.setFont('helvetica','normal');
+    doc.setTextColor(...C.muted);
+    doc.text(label, cx+cw/2, 150, {align:'center'});
+    cx += cw;
+  });
+
+  // Bottom bar
+  doc.setFillColor(...C.dark);
+  doc.rect(0, 285, pw, 12, 'F');
+  doc.setFontSize(7); doc.setFont('helvetica','normal');
+  doc.setTextColor(...C.muted);
+  doc.text('Confidential — BMS Engineering Suite', pw/2, 292, {align:'center'});
+
+  // ── PAGE 2: PROJECT SUMMARY ──────────────────────────
+  addPage();
+
+  sectionTitle('1. Project Summary');
+
+  kvRow('Project Name',   p.name);
+  kvRow('Location',       p.location);
+  kvRow('Engineer',       p.engineer);
+  kvRow('Date',           p.date);
+  kvRow('Generated',      new Date().toLocaleString());
+  y += 4;
+  kvRow('Total DI',       grandTot.DI);
+  kvRow('Total DO',       grandTot.DO);
+  kvRow('Total AI',       grandTot.AI);
+  kvRow('Total AO',       grandTot.AO);
+  kvRow('Total Physical IO', grandTot.DI+grandTot.DO+grandTot.AI+grandTot.AO);
+  kvRow('Sub-Locations',  state.subLocations.length);
+  y += 6;
+
+  // ── SECTION 2: ZONE-WISE IO TABLE ───────────────────
+  sectionTitle('2. Zone-wise IO Table');
+
+  // Build zone data
+  const slZoneMap = {};
+  const slTotMap  = {};
+  allRows.forEach(r=>{
+    const sl=r.slName, zn=r.zoneName||'(No Zone)';
+    if(!slZoneMap[sl]) slZoneMap[sl]={};
+    if(!slZoneMap[sl][zn]) slZoneMap[sl][zn]={DI:0,DO:0,AI:0,AO:0};
+    if(!slTotMap[sl])  slTotMap[sl]={DI:0,DO:0,AI:0,AO:0};
+    ['DI','DO','AI','AO'].forEach(k=>{slZoneMap[sl][zn][k]+=r[k]||0;});
+  });
+  Object.keys(slTotMap).forEach(sl=>{
+    slTotMap[sl]={DI:0,DO:0,AI:0,AO:0};
+    Object.values(slZoneMap[sl]).forEach(zt=>['DI','DO','AI','AO'].forEach(k=>slTotMap[sl][k]+=zt[k]));
+  });
+
+  const zoneTableBody = [];
+  Object.entries(slZoneMap).forEach(([sl,zones])=>{
+    Object.entries(zones).forEach(([zn,t])=>{
+      zoneTableBody.push([sl, zn, t.DI, t.DO, t.AI, t.AO, t.DI+t.DO+t.AI+t.AO]);
+    });
+    const st=slTotMap[sl];
+    zoneTableBody.push(['↳ SUBTOTAL', '', st.DI, st.DO, st.AI, st.AO, st.DI+st.DO+st.AI+st.AO]);
+  });
+  const projTot2 = Object.values(slTotMap).reduce((a,t)=>({DI:a.DI+t.DI,DO:a.DO+t.DO,AI:a.AI+t.AI,AO:a.AO+t.AO}),{DI:0,DO:0,AI:0,AO:0});
+  zoneTableBody.push(['PROJECT TOTAL','',projTot2.DI,projTot2.DO,projTot2.AI,projTot2.AO,projTot2.DI+projTot2.DO+projTot2.AI+projTot2.AO]);
+
+  doc.autoTable({
+    startY: y,
+    head: [['Sub-Location','Zone','DI','DO','AI','AO','Total IO']],
+    body: zoneTableBody,
+    theme: 'plain',
+    styles: {fontSize:7.5, cellPadding:2.5, textColor:C.text, fillColor:C.dark, lineColor:[30,50,80], lineWidth:0.2},
+    headStyles: {fillColor:C.navy, textColor:C.accent, fontStyle:'bold', fontSize:7.5, lineWidth:0.3, lineColor:C.accent},
+    alternateRowStyles: {fillColor:[10,18,34]},
+    columnStyles: {0:{cellWidth:44},1:{cellWidth:36},2:{cellWidth:12},3:{cellWidth:12},4:{cellWidth:12},5:{cellWidth:12},6:{cellWidth:18}},
+    didParseCell: (data) => {
+      const val = data.cell.raw;
+      if(String(val).includes('TOTAL') || String(val).includes('SUBTOTAL')) {
+        data.cell.styles.fontStyle = 'bold';
+        data.cell.styles.fillColor = [6,11,24];
+        data.cell.styles.textColor = C.warn;
+      }
+    },
+    margin: {left:10, right:10},
+  });
+  y = doc.lastAutoTable.finalY + 10;
+
+  // ── SECTION 3: SUB-LOCATION SUMMARY ─────────────────
+  checkPageBreak(20);
+  sectionTitle('3. Sub-location Summary');
+
+  const slSumBody = Object.entries(slTotMap).map(([sl,t])=>
+    [sl, t.DI, t.DO, t.AI, t.AO, t.DI+t.DO+t.AI+t.AO]);
+  slSumBody.push(['PROJECT TOTAL', projTot2.DI, projTot2.DO, projTot2.AI, projTot2.AO, projTot2.DI+projTot2.DO+projTot2.AI+projTot2.AO]);
+
+  doc.autoTable({
+    startY: y,
+    head: [['Sub-Location','DI','DO','AI','AO','Total IO']],
+    body: slSumBody,
+    theme: 'plain',
+    styles: {fontSize:8, cellPadding:2.5, textColor:C.text, fillColor:C.dark, lineColor:[30,50,80], lineWidth:0.2},
+    headStyles: {fillColor:C.navy, textColor:C.accent, fontStyle:'bold', fontSize:8, lineWidth:0.3, lineColor:C.accent},
+    alternateRowStyles: {fillColor:[10,18,34]},
+    columnStyles: {0:{cellWidth:70},1:{cellWidth:18},2:{cellWidth:18},3:{cellWidth:18},4:{cellWidth:18},5:{cellWidth:24}},
+    didParseCell: (data) => {
+      if(data.row.index === slSumBody.length-1) {
+        data.cell.styles.fontStyle='bold';
+        data.cell.styles.fillColor=[6,11,24];
+        data.cell.styles.textColor=C.warn;
+      }
+    },
+    margin: {left:10, right:10},
+  });
+  y = doc.lastAutoTable.finalY + 10;
+
+  // ── SECTION 4: CONTROLLER / IO SUMMARY ─────────────
+  checkPageBreak(20);
+  sectionTitle('4. Controller Selection Summary');
+
+  if(lastCtrlResult) {
+    const r = lastCtrlResult;
+    const ctrlBody = [
+      ['Selected Controller', r.ctrl.model],
+      ['Description', r.ctrl.desc||''],
+      ['Total Physical IO', r.totalPhysical],
+      ['DI Required', r.DI], ['DO Required', r.DO],
+      ['AI Required', r.AI], ['AO Required', r.AO],
+      ['SFT Points', r.SFT],
+      ['Onboard DI Used', r.usedOnbDI],
+      ['Onboard DO Used', r.usedOnbDO],
+      ['UIO Used', r.usedUioDI + r.usedUioAI + r.usedUioAO],
+      ['TXM Modules', r.totalMods],
+      ['Rails', r.rails.length],
+      ['Address Key', r.addrKey],
+    ];
+    if(r.modules && r.modules.length) {
+      ctrlBody.push(['','']);
+      ctrlBody.push(['TXM Module','Qty × Type']);
+      r.modules.forEach(m=>ctrlBody.push([m.name, `×${m.count} (${m.power} mA each)`]));
+    }
+    doc.autoTable({
+      startY: y,
+      body: ctrlBody,
+      theme: 'plain',
+      styles: {fontSize:8, cellPadding:2.5, textColor:C.text, fillColor:C.dark, lineColor:[30,50,80], lineWidth:0.2},
+      columnStyles: {0:{cellWidth:70, fontStyle:'bold', textColor:C.muted}, 1:{cellWidth:96}},
+      margin: {left:10, right:10},
+    });
+    y = doc.lastAutoTable.finalY + 10;
+  } else {
+    checkPageBreak(12);
+    doc.setFontSize(8); doc.setFont('helvetica','normal');
+    doc.setTextColor(...C.muted);
+    doc.text('No controller selection data available. Run Controller Selection to include this section.', 14, y+5);
+    y += 14;
+  }
+
+  // ── SECTION 5: BOQ / VOQ SECTION ────────────────────
+  checkPageBreak(20);
+  sectionTitle('5. Bill of Quantities (BOQ) — IO & Controller Estimate');
+
+  const totalIO    = grandTot.DI + grandTot.DO + grandTot.AI + grandTot.AO;
+  const spareIO    = Math.ceil(totalIO * 0.10);
+  const totalWithSpare = totalIO + spareIO;
+
+  // Estimate controllers using DB
+  const sortedCtrl = [...DB.controllers].sort((a,b)=>(b.DI+b.DO+b.UIO+b.extIO)-(a.DI+a.DO+a.UIO+a.extIO));
+  const bestCtrl   = sortedCtrl[0];
+  const bestCap    = bestCtrl ? (bestCtrl.DI+bestCtrl.DO+bestCtrl.UIO+bestCtrl.extIO) : 400;
+  const estCtrlCount = bestCap > 0 ? Math.ceil(totalWithSpare / bestCap) : '—';
+
+  // Per sub-location controller estimate
+  const slCtrlEst = Object.entries(slTotMap).map(([sl,t])=>{
+    const slTotal = t.DI+t.DO+t.AI+t.AO;
+    const slSpare = Math.ceil(slTotal*0.10);
+    const slWithSpare = slTotal+slSpare;
+    const cEst = bestCap>0 ? Math.ceil(slWithSpare/bestCap) : 1;
+    return [sl, slTotal, slSpare, slWithSpare, cEst];
+  });
+
+  doc.autoTable({
+    startY: y,
+    head: [['Item','Description','Quantity','Unit','Notes']],
+    body: [
+      ['1', 'Total Physical IO Points',   totalIO,        'Points', 'DI+DO+AI+AO'],
+      ['2', 'Spare Capacity (10%)',        spareIO,        'Points', 'Engineering buffer'],
+      ['3', 'Total IO with Spare',         totalWithSpare, 'Points', 'Design basis'],
+      ['4', 'Estimated Controllers Reqd.', estCtrlCount,   'Nos',    `Based on ${bestCtrl?bestCtrl.model:'largest'} (${bestCap} pts)`],
+      ['5', 'DI Points',  grandTot.DI, 'Points', 'Potential free contact'],
+      ['6', 'DO Points',  grandTot.DO, 'Points', 'Relay command'],
+      ['7', 'AI Points',  grandTot.AI, 'Points', '4-20mA / 0-10V input'],
+      ['8', 'AO Points',  grandTot.AO, 'Points', '4-20mA / 0-10V output'],
+    ],
+    theme: 'plain',
+    styles: {fontSize:8, cellPadding:2.5, textColor:C.text, fillColor:C.dark, lineColor:[30,50,80], lineWidth:0.2},
+    headStyles: {fillColor:C.navy, textColor:C.accent, fontStyle:'bold', lineWidth:0.3, lineColor:C.accent},
+    alternateRowStyles: {fillColor:[10,18,34]},
+    columnStyles: {0:{cellWidth:10},1:{cellWidth:72},2:{cellWidth:22,halign:'center'},3:{cellWidth:18},4:{cellWidth:54}},
+    margin: {left:10, right:10},
+  });
+  y = doc.lastAutoTable.finalY + 10;
+
+  // Sub-location BOQ
+  checkPageBreak(20);
+  doc.setFontSize(8.5); doc.setFont('helvetica','bold');
+  doc.setTextColor(...C.muted);
+  doc.text('Per Sub-Location Estimate:', 12, y);
+  y += 6;
+
+  doc.autoTable({
+    startY: y,
+    head: [['Sub-Location','Total IO','Spare (10%)','Design IO','Est. Controllers']],
+    body: slCtrlEst,
+    theme: 'plain',
+    styles: {fontSize:8, cellPadding:2.5, textColor:C.text, fillColor:C.dark, lineColor:[30,50,80], lineWidth:0.2},
+    headStyles: {fillColor:C.navy, textColor:C.accent, fontStyle:'bold', lineWidth:0.3, lineColor:C.accent},
+    alternateRowStyles: {fillColor:[10,18,34]},
+    columnStyles: {0:{cellWidth:54},1:{cellWidth:20,halign:'center'},2:{cellWidth:22,halign:'center'},3:{cellWidth:22,halign:'center'},4:{cellWidth:24,halign:'center'}},
+    margin: {left:10, right:10},
+  });
+  y = doc.lastAutoTable.finalY + 12;
+
+  // ── FOOTER on all pages ──────────────────────────────
+  const pageCount = doc.internal.getNumberOfPages();
+  for(let pg=1; pg<=pageCount; pg++) {
+    doc.setPage(pg);
+    if(pg===1) continue; // cover page already has footer
+    const pgH = doc.internal.pageSize.getHeight();
+    doc.setFillColor(...C.dark);
+    doc.rect(0, pgH-10, pw, 10, 'F');
+    doc.setFontSize(7); doc.setFont('helvetica','normal');
+    doc.setTextColor(...C.muted);
+    doc.text(`Page ${pg} of ${pageCount}`, pw/2, pgH-4, {align:'center'});
+    doc.text(p.name||'BMS Project', 12, pgH-4);
+    doc.text(new Date().toLocaleDateString(), pw-12, pgH-4, {align:'right'});
+  }
+
+  doc.save(`BMS_Report_${p.name||'BMS'}_${new Date().toISOString().slice(0,10)}.pdf`);
+  toast('PDF Report generated!','success');
+}
+
+// SEND TO CONTROLLER
+document.getElementById('sendCtrlBtn').addEventListener('click', () => {
+  const t=getTotals();
+  ['di','do','ai','ao'].forEach(k=>document.getElementById(`c-${k}`).value=t[k.toUpperCase()]);
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.module').forEach(m=>m.classList.remove('active'));
+  document.querySelector('[data-mod="module2"]').classList.add('active');
+  document.getElementById('module2').classList.add('active');
+  toast('IO totals transferred to Controller Selection!','success');
+});
+
+// ============================================================
+// MODULE 2: CONTROLLER SELECTION
+// ============================================================
+document.getElementById('runSelBtn').addEventListener('click', runCtrlSelection);
+document.getElementById('clearCtrlBtn').addEventListener('click', () => {
+  ['c-di','c-do','c-ai','c-ao','c-sft'].forEach(id=>document.getElementById(id).value=0);
+  document.getElementById('ctrlResults').style.display='none';
+  document.getElementById('ctrlResults').innerHTML='';
+  lastCtrlResult=null;
+});
+document.getElementById('exportCtrlBtn').addEventListener('click', exportCtrlResults);
+document.querySelectorAll('.mode-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.mode-btn').forEach(b=>{b.classList.remove('active','eng','cost');});
+    btn.classList.add('active', btn.dataset.mode==='engineering'?'eng':'cost');
+    state.mode=btn.dataset.mode; saveAll();
+  });
+});
+
+function runCtrlSelection() {
+  const DI  = parseInt(document.getElementById('c-di').value)  || 0;
+  const DO  = parseInt(document.getElementById('c-do').value)  || 0;
+  const AI  = parseInt(document.getElementById('c-ai').value)  || 0;
+  const AO  = parseInt(document.getElementById('c-ao').value)  || 0;
+  const SFT = parseInt(document.getElementById('c-sft').value) || 0;
+  const mode = state.mode;
+  const totalPhysical = DI + DO + AI + AO;
+
+  // ── Step 1: Controller Selection ─────────────────────────────────────────
+  // Onboard IO = fixed DI + DO + UIO ports built into the controller
+  // extIO      = additional capacity via TXM modules on the bus
+  // Total capacity = onboard + extIO
+  // → Pick the smallest controller whose total capacity >= required AND SFT >= required
+  // → In engineering mode prefer smallest sufficient; in cost mode same (smallest first)
+  const sorted = [...DB.controllers].sort((a,b) => {
+    const capA = a.DI + a.DO + a.UIO + a.extIO;
+    const capB = b.DI + b.DO + b.UIO + b.extIO;
+    return capA - capB; // smallest capacity first
+  });
+
+  let ctrl = null;
+  for(const c of sorted){
+    const totalCap = c.DI + c.DO + c.UIO + c.extIO;
+    if(totalCap >= totalPhysical && c.SFT >= SFT){ ctrl = c; break; }
+  }
+  // Fallback: largest available
+  if(!ctrl) ctrl = sorted[sorted.length - 1];
+
+  // ── Step 2: Onboard IO Allocation ────────────────────────────────────────
+  // Priority rules (from spec):
+  //   DI  → use onboard DI fixed ports first, then onboard UIO as DI
+  //   DO  → use onboard DO fixed ports only
+  //   AI  → use remaining onboard UIO (after DI consumed)
+  //   AO  → use remaining onboard UIO (after DI and AI consumed)
+  //   Remainder → routed to TXM extension modules
+  let remDI = DI, remDO = DO, remAI = AI, remAO = AO;
+  let availDI  = ctrl.DI;
+  let availDO  = ctrl.DO;
+  let availUIO = ctrl.UIO;
+
+  // DI: fixed onboard DI ports
+  const usedOnbDI = Math.min(remDI, availDI);
+  remDI -= usedOnbDI; availDI -= usedOnbDI;
+
+  // DI: onboard UIO acting as DI (priority 1 for UIO)
+  const usedUioDI = Math.min(remDI, availUIO);
+  remDI -= usedUioDI; availUIO -= usedUioDI;
+
+  // DO: fixed onboard DO ports
+  const usedOnbDO = Math.min(remDO, availDO);
+  remDO -= usedOnbDO; availDO -= usedOnbDO;
+
+  // AI: onboard UIO acting as AI (priority 2 for UIO)
+  const usedUioAI = Math.min(remAI, availUIO);
+  remAI -= usedUioAI; availUIO -= usedUioAI;
+
+  // AO: onboard UIO acting as AO (priority 3 for UIO)
+  const usedUioAO = Math.min(remAO, availUIO);
+  remAO -= usedUioAO; availUIO -= usedUioAO;
+
+  // ── Step 3: TXM Module Allocation ────────────────────────────────────────
+  // Only allocate if extIO is non-zero (controller supports bus expansion)
+  const modules = [];
+  if(ctrl.extIO > 0) {
+    if(mode === 'engineering') allocEng(remDI, remDO, remAI, remAO, modules);
+    else                       allocCost(remDI, remDO, remAI, remAO, modules);
+  } else if(remDI > 0 || remDO > 0 || remAI > 0 || remAO > 0) {
+    // Controller cannot be extended — flag overflow
+    console.warn('Controller extIO=0, remaining IO cannot be assigned:', {remDI,remDO,remAI,remAO});
+  }
+
+  // ── Step 4: Rail Engineering ──────────────────────────────────────────────
+  const rails      = buildRails(modules, ctrl.maxPwr || MAX_RAIL_POWER);
+  const totalMods   = modules.reduce((a,m) => a + m.count, 0);
+  const addrKey     = getAddrKey(totalMods);
+  const txsCount    = Math.max(0, rails.length - 1); // Rail 1 powered by PXC, Rail 2+ need TXS
+
+  // Capacity summary for display
+  const onboardTotal    = ctrl.DI + ctrl.DO + ctrl.UIO;
+  const usedOnboardTotal= usedOnbDI + usedUioDI + usedOnbDO + usedUioAI + usedUioAO;
+  const spareOnboard    = onboardTotal - usedOnboardTotal;
+  const txmTotal        = remDI + remDO + remAI + remAO; // pts going to TXM (before allocation)
+
+  lastCtrlResult = {
+    ctrl, DI, DO, AI, AO, SFT, totalPhysical, mode,
+    usedOnbDI, usedUioDI, usedOnbDO, usedUioAI, usedUioAO,
+    remDI, remDO, remAI, remAO,
+    onboardTotal, usedOnboardTotal, spareOnboard,
+    modules, rails, totalMods, addrKey, txsCount
+  };
+
+  renderCtrlResults(lastCtrlResult);
+}
+
+function allocEng(rDI,rDO,rAI,rAO,mods) {
+  // Hybrid first
+  if(rDI>0&&rDO>0){
+    const h=DB.txm['TXM1.4D3R'];
+    if(h){
+      const n=Math.min(Math.floor(rDI/h.DI),Math.floor(rDO/h.DO));
+      if(n>0){
+        const uDI=n*h.DI,uDO=n*h.DO;
+        mods.push({name:'TXM1.4D3R',count:n,...h,usedDI:uDI,usedDO:uDO,spareDI:0,spareDO:0});
+        rDI-=uDI;rDO-=uDO;
+      }
+      if(rDI>0&&rDO>0&&rDI<=h.DI&&rDO<=h.DO){
+        mods.push({name:'TXM1.4D3R',count:1,...h,usedDI:rDI,usedDO:rDO,spareDI:h.DI-rDI,spareDO:h.DO-rDO});
+        rDI=0;rDO=0;
+      }
+    }
+  }
+  // DI: prefer 16D
+  if(rDI>0){
+    const m16=DB.txm['TXM1.16D'],m8=DB.txm['TXM1.8D'];
+    if(m16){const n=Math.floor(rDI/16);if(n){mods.push({name:'TXM1.16D',count:n,...m16,usedDI:n*16,spareDI:0});rDI-=n*16;}}
+    if(rDI>0){
+      if(rDI>8&&m16){mods.push({name:'TXM1.16D',count:1,...m16,usedDI:rDI,spareDI:16-rDI});}
+      else if(m8){mods.push({name:'TXM1.8D',count:1,...m8,usedDI:rDI,spareDI:8-rDI});}
+      rDI=0;
+    }
+  }
+  // DO: 6R
+  if(rDO>0){
+    const m=DB.txm['TXM1.6R'];
+    if(m){const n=Math.floor(rDO/6);if(n){mods.push({name:'TXM1.6R',count:n,...m,usedDO:n*6,spareDO:0});rDO-=n*6;}
+    if(rDO>0){mods.push({name:'TXM1.6R',count:1,...m,usedDO:rDO,spareDO:6-rDO});rDO=0;}}
+  }
+  // AI+AO: 8U
+  const uNeed=rAI+rAO;
+  if(uNeed>0){
+    const m=DB.txm['TXM1.8U'];
+    if(m){const n=Math.ceil(uNeed/8);mods.push({name:'TXM1.8U',count:n,...m,usedAI:rAI,usedAO:rAO,spare8u:n*8-uNeed});}
+  }
+}
+
+function allocCost(rDI,rDO,rAI,rAO,mods) {
+  if(rDI>0&&rDO>0){
+    const h=DB.txm['TXM1.4D3R'];
+    if(h){
+      const n=Math.max(Math.ceil(rDI/h.DI),Math.ceil(rDO/h.DO));
+      const uDI=Math.min(rDI,n*h.DI),uDO=Math.min(rDO,n*h.DO);
+      mods.push({name:'TXM1.4D3R',count:n,...h,usedDI:uDI,usedDO:uDO,spareDI:n*h.DI-uDI,spareDO:n*h.DO-uDO});
+      rDI-=uDI;rDO-=uDO;
+    }
+  }
+  while(rDI>0){
+    const m=DB.txm['TXM1.8D'];
+    if(!m) break;
+    const used=Math.min(rDI,8);
+    mods.push({name:'TXM1.8D',count:1,...m,usedDI:used,spareDI:8-used});
+    rDI-=used;
+  }
+  while(rDO>0){
+    const m=DB.txm['TXM1.6R'];
+    if(!m) break;
+    const used=Math.min(rDO,6);
+    mods.push({name:'TXM1.6R',count:1,...m,usedDO:used,spareDO:6-used});
+    rDO-=used;
+  }
+  let aiL=rAI,aoL=rAO;
+  while(aiL>0||aoL>0){
+    const m=DB.txm['TXM1.8U'];
+    if(!m) break;
+    const tAI=Math.min(aiL,8),tAO=Math.min(aoL,8-tAI);
+    mods.push({name:'TXM1.8U',count:1,...m,usedAI:tAI,usedAO:tAO,spare8u:8-tAI-tAO});
+    aiL-=tAI;aoL-=tAO;
+  }
+}
+
+function buildRails(modules, ctrlMaxPwr) {
+  // Rail 1: powered by PXC controller bus → max ctrlMaxPwr mA (default 300 mA)
+  // Rail 2+: each needs TXS1.12F10 power supply (max 1200 mA) + TXS1.EF10 serial comm module
+  //          AND max 6 TXM modules per rail (physical DIN-rail constraint)
+  const RAIL1_LIMIT  = ctrlMaxPwr || MAX_RAIL_POWER;  // 300 mA
+  const RAIL2_LIMIT  = 1200; // mA — TXS1.12F10 supports 1.2A
+  const MAX_MODS_PER_RAIL = 6; // max 6 TXM modules per rail from Rail 2 onwards
+
+  const flat = [];
+  modules.forEach(m => { for(let i=0;i<m.count;i++) flat.push({name:m.name, power:m.power}); });
+
+  const rails = [];
+  let rail = { modules:[], power:0, isFirstRail: rails.length===0 };
+
+  flat.forEach(m => {
+    const isFirst = rails.length === 0;
+    const limit   = isFirst ? RAIL1_LIMIT : RAIL2_LIMIT;
+    const maxMods = isFirst ? Infinity    : MAX_MODS_PER_RAIL;
+
+    const wouldExceedPwr  = (rail.power + m.power) > limit;
+    const wouldExceedMods = !isFirst && rail.modules.length >= maxMods;
+
+    if (wouldExceedPwr || wouldExceedMods) {
+      rails.push({...rail, isFirstRail: isFirst});
+      rail = { modules:[], power:0 };
+    }
+    rail.modules.push(m.name);
+    rail.power += m.power;
+  });
+  if(rail.modules.length) rails.push({...rail, isFirstRail: rails.length===0});
+
+  // Tag each rail
+  return rails.map((r, i) => ({...r, isFirstRail: i===0}));
+}
+
+function getAddrKey(count) {
+  if(!count) return 'N/A';
+  if(count%5===0&&count>=5&&count<=120) return 'TXA1.5K120  (5,10,15…120 + 2 reset keys)';
+  for(const a of ADDRESS_KEY){if(count<=a.max) return `${a.key}  (${a.note})`;}
+  return 'TXA1.K120  (Keys 97–120 + 2 reset keys)';
+}
+
+function renderCtrlResults(r) {
+  const ct=document.getElementById('ctrlResults');
+  ct.style.display='block'; ct.innerHTML='';
+  const cPwr=r.ctrl.maxPwr||MAX_RAIL_POWER;
+
+  // 1. Controller
+  const b1=document.createElement('div'); b1.className='result-block';
+  // Overflow check: if controller extIO=0 but TXM still needed
+  const overflowWarn = (r.ctrl.extIO===0 && (r.remDI+r.remDO+r.remAI+r.remAO)>0);
+  const totalCap = r.ctrl.DI + r.ctrl.DO + r.ctrl.UIO + r.ctrl.extIO;
+
+  b1.innerHTML=`<h3>Selected Controller</h3>
+    ${overflowWarn ? `<div style="background:rgba(255,56,96,.12);border:1px solid var(--dan);border-radius:6px;padding:10px 14px;margin-bottom:12px;font-family:var(--fm);font-size:.78rem;color:var(--dan);">
+      ⚠ WARNING: This controller (${r.ctrl.model}) has extIO=0 — it does not support TXM bus extension. ${r.remDI+r.remDO+r.remAI+r.remAO} IO point(s) cannot be assigned. Consider a controller with higher extIO capacity.</div>` : ''}
+    <div class="ctrl-display">
+      <div>
+        <div class="ctrl-name">${r.ctrl.model}</div>
+        <div style="font-family:var(--fm);font-size:.68rem;color:var(--tm);margin-top:3px;">${r.ctrl.desc}</div>
+        <div style="font-family:var(--fm);font-size:.7rem;color:var(--ts);margin-top:6px;">
+          Total Capacity: <strong style="color:var(--ac);">${totalCap} pts</strong>
+          &nbsp;(${r.ctrl.DI+r.ctrl.DO+r.ctrl.UIO} onboard + ${r.ctrl.extIO} extendable)
+        </div>
+      </div>
+      <div class="ctrl-specs">
+        <div class="ctrl-spec di"><span class="s-lbl">Onboard DI</span><span class="s-val">${r.ctrl.DI}</span></div>
+        <div class="ctrl-spec do-s"><span class="s-lbl">Onboard DO</span><span class="s-val">${r.ctrl.DO}</span></div>
+        <div class="ctrl-spec uio"><span class="s-lbl">Onboard UIO</span><span class="s-val">${r.ctrl.UIO}</span></div>
+        <div class="ctrl-spec" style="border-color:rgba(0,212,255,.25);"><span class="s-lbl">Extendable IO</span><span class="s-val" style="color:var(--ac);">${r.ctrl.extIO}</span></div>
+        <div class="ctrl-spec sft"><span class="s-lbl">Soft Points</span><span class="s-val">${r.ctrl.SFT||'None'}</span></div>
+        <div class="ctrl-spec"><span class="s-lbl">Max Bus (mA)</span><span class="s-val" style="color:var(--warn);">${cPwr}</span></div>
+      </div>
+    </div>`; ct.appendChild(b1);
+
+  // 2. Allocation table
+  const b2=document.createElement('div'); b2.className='result-block';
+  const spareUIO = r.ctrl.UIO - r.usedUioDI - r.usedUioAI - r.usedUioAO;
+  b2.innerHTML=`<h3>IO Allocation — Onboard vs TXM Modules</h3>
+    <p style="font-family:var(--fm);font-size:.7rem;color:var(--tm);margin-bottom:10px;">
+      Onboard DI ports → absorb DI first &nbsp;|&nbsp; Onboard UIO → DI then AI then AO &nbsp;|&nbsp; Remainder → TXM bus modules
+    </p>
+    <div class="table-wrap"><table>
+      <thead><tr>
+        <th>IO Type</th><th>Required</th>
+        <th>Onboard DI/DO Ports</th><th>Onboard UIO Ports</th>
+        <th>Onboard Total Used</th><th>→ TXM Modules</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="badge badge-di">DI</span></td>
+          <td class="mono">${r.DI}</td>
+          <td class="mono" style="color:var(--ac);">${r.usedOnbDI} / ${r.ctrl.DI}</td>
+          <td class="mono" style="color:var(--ac4);">${r.usedUioDI} (UIO as DI)</td>
+          <td class="mono">${r.usedOnbDI + r.usedUioDI}</td>
+          <td class="mono ${r.remDI?'text-ac':''}">${r.remDI}</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-do">DO</span></td>
+          <td class="mono">${r.DO}</td>
+          <td class="mono" style="color:var(--ac2);">${r.usedOnbDO} / ${r.ctrl.DO}</td>
+          <td class="mono" style="color:var(--tm);">— (UIO cannot be DO)</td>
+          <td class="mono">${r.usedOnbDO}</td>
+          <td class="mono ${r.remDO?'text-ac':''}">${r.remDO}</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-ai">AI</span></td>
+          <td class="mono">${r.AI}</td>
+          <td class="mono" style="color:var(--tm);">— (no fixed AI onboard)</td>
+          <td class="mono" style="color:var(--ac3);">${r.usedUioAI} (UIO as AI)</td>
+          <td class="mono">${r.usedUioAI}</td>
+          <td class="mono ${r.remAI?'text-ac':''}">${r.remAI}</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-ao">AO</span></td>
+          <td class="mono">${r.AO}</td>
+          <td class="mono" style="color:var(--tm);">— (no fixed AO onboard)</td>
+          <td class="mono" style="color:var(--ac4);">${r.usedUioAO} (UIO as AO)</td>
+          <td class="mono">${r.usedUioAO}</td>
+          <td class="mono ${r.remAO?'text-ac':''}">${r.remAO}</td>
+        </tr>
+      </tbody>
+      <tfoot><tr>
+        <td style="font-family:var(--fm);font-size:.68rem;color:var(--tm);letter-spacing:1px;">TOTALS</td>
+        <td class="mono">${r.totalPhysical}</td>
+        <td class="mono" style="color:var(--ac);">${r.usedOnbDI+r.usedOnbDO} / ${r.ctrl.DI+r.ctrl.DO}</td>
+        <td class="mono" style="color:var(--ac4);">${r.usedUioDI+r.usedUioAI+r.usedUioAO} / ${r.ctrl.UIO} UIO used (${spareUIO} spare)</td>
+        <td class="mono">${r.usedOnboardTotal}</td>
+        <td class="mono ${(r.remDI+r.remDO+r.remAI+r.remAO)>0?'text-ac':''}">${r.remDI+r.remDO+r.remAI+r.remAO}</td>
+      </tr></tfoot>
+    </table></div>`; ct.appendChild(b2);
+
+  // 3. Modules
+  const b3=document.createElement('div'); b3.className='result-block';
+  if(!r.modules.length){
+    b3.innerHTML='<h3>TXM Extension Modules</h3><div class="empty-state"><div class="icon">✅</div>No extension modules required.</div>';
+  } else {
+    b3.innerHTML=`<h3>TXM Extension Modules (${r.totalMods} total)</h3>`;
+    r.modules.forEach(m=>{
+      const row=document.createElement('div'); row.className='mod-row';
+      let alloc='',spare='';
+      if(m.name==='TXM1.16D'){alloc=`DI: ${m.usedDI}/${m.count*16}`;spare=`Spare DI: ${m.count*16-m.usedDI}`;}
+      else if(m.name==='TXM1.8D'){alloc=`DI: ${m.usedDI}/${m.count*8}`;spare=`Spare DI: ${m.count*8-m.usedDI}`;}
+      else if(m.name==='TXM1.6R'){alloc=`DO: ${m.usedDO}/${m.count*6}`;spare=`Spare DO: ${m.count*6-m.usedDO}`;}
+      else if(m.name==='TXM1.8U'){alloc=`AI: ${m.usedAI||0}  AO: ${m.usedAO||0}  (Cap: ${m.count*8} UIO)`;spare=`Spare UIO: ${m.spare8u||0}`;}
+      else if(m.name==='TXM1.4D3R'){alloc=`DI: ${m.usedDI}/${m.count*4}  DO: ${m.usedDO}/${m.count*3}`;spare=`Spare DI:${m.spareDI||0} DO:${m.spareDO||0}`;}
+      row.innerHTML=`<div class="mod-tag">${m.name} ×${m.count}</div><div class="mod-alloc">${alloc}</div><div class="mod-spare">${spare}</div><div class="mod-power">${m.power} mA each</div>`;
+      b3.appendChild(row);
+    });
+  }
+  ct.appendChild(b3);
+
+  // 4. Rails
+  if(r.rails.length){
+    const b4=document.createElement('div'); b4.className='result-block';
+    const totalTxsPwr  = r.rails.filter((_,i)=>i>0).length; // TXS power supplies (Rail 2+)
+    const totalTxsComm = totalTxsPwr;                         // TXS comm modules (Rail 2+)
+    b4.innerHTML=`<h3>Rail Configuration — ${r.rails.length} Rail${r.rails.length>1?'s':''}</h3>
+      <p style="font-family:var(--fm);font-size:.7rem;color:var(--tm);margin-bottom:12px;">
+        Rail 1: powered by PXC controller bus (max ${cPwr} mA) &nbsp;|&nbsp;
+        Rail 2+: TXS1.12F10 power supply (max 1200 mA, max 6 modules/rail) + TXS1.EF10 serial comm module
+      </p>`;
+    r.rails.forEach((rail,i)=>{
+      const isFirst = i===0;
+      const limit   = isFirst ? cPwr : 1200;
+      const pct     = Math.min((rail.power/limit)*100,100);
+      const bc      = pct<70?'ok':pct<95?'warn':'over';
+      const rb      = document.createElement('div'); rb.className='rail-block';
+      const extras  = isFirst
+        ? `<div class="rail-extra" style="color:var(--ac);font-family:var(--fm);font-size:.7rem;">⚡ Powered by PXC Controller</div>`
+        : `<div class="rail-extra" style="margin-top:7px;display:flex;gap:6px;flex-wrap:wrap;">
+            <div class="rail-mod-tag" style="border-color:rgba(255,221,87,.4);color:var(--warn);">TXS1.12F10 — Power Supply (1.2A)</div>
+            <div class="rail-mod-tag" style="border-color:rgba(0,212,255,.4);color:var(--ac);">TXS1.EF10 — Serial Comm Module</div>
+           </div>`;
+      rb.innerHTML=`
+        <div class="rail-hdr">
+          <div class="rail-title">RAIL ${i+1}${isFirst?' (PXC Bus)':' (TXS Power)'}</div>
+          <div class="rail-pwr">${rail.modules.length} module${rail.modules.length>1?'s':''} &nbsp;|&nbsp; ${rail.power} mA / ${limit} mA</div>
+        </div>
+        <div class="rail-mods">${rail.modules.map(m=>`<div class="rail-mod-tag">${m}</div>`).join('')}</div>
+        ${extras}
+        <div class="pwr-bar-wrap"><div class="pwr-bar ${bc}" style="width:${pct}%"></div></div>`;
+      b4.appendChild(rb);
+    });
+    ct.appendChild(b4);
+  }
+
+  // 5. Summary
+  const b5=document.createElement('div'); b5.className='result-block';
+  const txsUnits = Math.max(0, r.rails.length - 1);
+  b5.innerHTML=`<h3>Panel Engineering Summary</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Parameter</th><th>Value</th></tr></thead>
+      <tbody>
+        <tr><td>Controller Model</td><td class="mono text-ac">${r.ctrl.model}</td></tr>
+        <tr><td>Total Physical IO Required</td><td class="mono">${r.totalPhysical}</td></tr>
+        <tr><td>Controller Total Capacity</td><td class="mono">${r.ctrl.DI+r.ctrl.DO+r.ctrl.UIO+r.ctrl.extIO} pts (${r.ctrl.DI+r.ctrl.DO+r.ctrl.UIO} onboard + ${r.ctrl.extIO} via TXM)</td></tr>
+        <tr><td>Onboard IO Used</td><td class="mono">${r.usedOnboardTotal} / ${r.ctrl.DI+r.ctrl.DO+r.ctrl.UIO} (spare: ${r.spareOnboard})</td></tr>
+        <tr><td>IO Routed to TXM Bus</td><td class="mono ${(r.remDI+r.remDO+r.remAI+r.remAO)>0?'text-ac':''}">${r.remDI+r.remDO+r.remAI+r.remAO} pts</td></tr>
+        <tr><td>SFT Soft Points</td><td class="mono" style="color:var(--warn);">${r.SFT} / ${r.ctrl.SFT||0} capacity</td></tr>
+        <tr><td>Optimization Mode</td><td class="mono">${r.mode.charAt(0).toUpperCase()+r.mode.slice(1)}</td></tr>
+        <tr><td colspan="2" style="background:var(--bg);font-family:var(--fm);font-size:.65rem;color:var(--tm);letter-spacing:2px;padding:6px 12px;">TXM MODULE SUMMARY</td></tr>
+        <tr><td>Total TXM Modules</td><td class="mono">${r.totalMods}</td></tr>
+        <tr><td>Total Rails</td><td class="mono">${r.rails.length}</td></tr>
+        <tr><td colspan="2" style="background:var(--bg);font-family:var(--fm);font-size:.65rem;color:var(--tm);letter-spacing:2px;padding:6px 12px;">POWER & COMMUNICATION</td></tr>
+        <tr><td>Rail 1 Power Source</td><td class="mono text-ac">PXC Controller Bus (${cPwr} mA max)</td></tr>
+        <tr><td>TXS1.12F10 Power Supply</td><td class="mono" style="color:var(--warn);">${txsUnits} unit${txsUnits!==1?'s':''} (Rail 2+ only)</td></tr>
+        <tr><td>TXS1.EF10 Serial Comm</td><td class="mono" style="color:var(--warn);">${txsUnits} unit${txsUnits!==1?'s':''} (Rail 2+ only)</td></tr>
+        <tr><td colspan="2" style="background:var(--bg);font-family:var(--fm);font-size:.65rem;color:var(--tm);letter-spacing:2px;padding:6px 12px;">ADDRESSING</td></tr>
+        <tr><td>Address Key</td><td class="mono text-ac">${r.addrKey}</td></tr>
+      </tbody></table></div>`;
+  ct.appendChild(b5);
+  toast('Controller selection complete!','success');
+}
+
+function exportCtrlResults() {
+  if(!lastCtrlResult){toast('Run controller selection first.','error');return;}
+  const r=lastCtrlResult;
+  const wb=XLSX.utils.book_new();
+  // Sheet 1: Summary
+  const txsU = Math.max(0, r.rails.length - 1);
+  const s1=[['BMS Engineering Suite — Controller Selection Report'],[''],
+    ['Controller',r.ctrl.model],['Description',r.ctrl.desc],
+    ['Optimization Mode',r.mode],['Total Physical IO',r.totalPhysical],
+    ['SFT Required',r.SFT],[''],
+    ['CAPACITY BREAKDOWN',''],
+    ['Onboard DI',r.ctrl.DI],['Onboard DO',r.ctrl.DO],['Onboard UIO',r.ctrl.UIO],
+    ['Extendable IO (via TXM)',r.ctrl.extIO],
+    ['Total Controller Capacity',r.ctrl.DI+r.ctrl.DO+r.ctrl.UIO+r.ctrl.extIO],[''],
+    ['IO ALLOCATION',''],
+    ['IO Type','Required','Onboard DI/DO Used','Onboard UIO Used','Total Onboard Used','→ TXM Modules'],
+    ['DI',r.DI,r.usedOnbDI,r.usedUioDI,r.usedOnbDI+r.usedUioDI,r.remDI],
+    ['DO',r.DO,r.usedOnbDO,0,r.usedOnbDO,r.remDO],
+    ['AI',r.AI,0,r.usedUioAI,r.usedUioAI,r.remAI],
+    ['AO',r.AO,0,r.usedUioAO,r.usedUioAO,r.remAO],[''],
+    ['TXM MODULES',''],
+    ['Module','Count','Power (mA)','Allocation','Spare']
+  ];
+  r.modules.forEach(m=>{
+    let alloc='',spare='';
+    if(m.name==='TXM1.16D'){alloc=`DI: ${m.usedDI}`;spare=`DI: ${m.count*16-m.usedDI}`;}
+    else if(m.name==='TXM1.8D'){alloc=`DI: ${m.usedDI}`;spare=`DI: ${m.count*8-m.usedDI}`;}
+    else if(m.name==='TXM1.6R'){alloc=`DO: ${m.usedDO}`;spare=`DO: ${m.count*6-m.usedDO}`;}
+    else if(m.name==='TXM1.8U'){alloc=`AI: ${m.usedAI||0}, AO: ${m.usedAO||0}`;spare=`UIO: ${m.spare8u||0}`;}
+    else if(m.name==='TXM1.4D3R'){alloc=`DI: ${m.usedDI}, DO: ${m.usedDO}`;spare=`DI:${m.spareDI||0} DO:${m.spareDO||0}`;}
+    s1.push([m.name,m.count,m.power,alloc,spare]);
+  });
+  s1.push([''],['POWER & RAILS',''],['Rail 1 Power Source',`PXC Bus (${r.ctrl.maxPwr||300} mA max)`],['TXS1.12F10 Power Supply (Rail 2+)',`${txsU} unit(s)`],['TXS1.EF10 Serial Comm (Rail 2+)',`${txsU} unit(s)`],['Total TXM Modules',r.totalMods],['Total Rails',r.rails.length],[''],['ADDRESSING',''],['Address Key',r.addrKey],[''],['RAIL DETAIL','']);
+  r.rails.forEach((rail,i)=>s1.push([`Rail ${i+1}`,rail.modules.join(', '),`${rail.power} mA`,'','']));
+  const ws=XLSX.utils.aoa_to_sheet(s1);
+  ws['!cols']=[{wch:20},{wch:30},{wch:14},{wch:30},{wch:20}];
+  XLSX.utils.book_append_sheet(wb,ws,'Controller Selection');
+  XLSX.writeFile(wb,`Controller_Selection_${new Date().toISOString().slice(0,10)}.xlsx`);
+  toast('Controller results exported!','success');
+}
+
+// ============================================================
+// DATA MANAGER
+// ============================================================
+function renderDataManager() {
+  renderIoDb();
+  renderCtrlDb();
+  renderTxmDb();
+}
+
+// ── IO DESCRIPTIONS ──────────────────────────────────────
+document.getElementById('ioFilterComp').addEventListener('change', renderIoDb);
+document.getElementById('addIoBtn').addEventListener('click', () => openIoModal(null, null, null));
+document.getElementById('exportIoDbBtn').addEventListener('click', exportIoDb);
+
+function renderIoDb() {
+  const filter=document.getElementById('ioFilterComp').value;
+  const tbody=document.getElementById('ioDbTbody');
+  tbody.innerHTML='';
+  let n=1;
+  Object.entries(DB.io).forEach(([comp, entries]) => {
+    if(filter && comp!==filter) return;
+    entries.forEach((entry, idx) => {
+      const tr=document.createElement('tr');
+      tr.innerHTML=`
+        <td class="mono">${n++}</td>
+        <td><span class="chip">${comp}</span></td>
+        <td>${entry.desc}</td>
+        <td class="center">${entry.DI?`<span class="badge badge-di">${entry.DI}</span>`:'-'}</td>
+        <td class="center">${entry.DO?`<span class="badge badge-do">${entry.DO}</span>`:'-'}</td>
+        <td class="center">${entry.AI?`<span class="badge badge-ai">${entry.AI}</span>`:'-'}</td>
+        <td class="center">${entry.AO?`<span class="badge badge-ao">${entry.AO}</span>`:'-'}</td>
+        <td class="center"><span class="badge badge-${(entry.conclus||'').toLowerCase()}">${entry.conclus||'-'}</span></td>
+        <td class="remarks">${entry.remark||''}</td>
+        <td><div class="row-actions">
+          <button class="act-btn edit" data-io-edit="${comp}|${idx}">✏</button>
+          <button class="act-btn del" data-io-del="${comp}|${idx}">🗑</button>
+        </div></td>`;
+      tbody.appendChild(tr);
+    });
+  });
+  if(!tbody.children.length) tbody.innerHTML='<tr><td colspan="10" style="text-align:center;color:var(--tm);padding:20px;">No entries found.</td></tr>';
+
+  tbody.querySelectorAll('[data-io-edit]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const [comp,idx]=btn.dataset.ioEdit.split('|');
+      openIoModal(comp, parseInt(idx), DB.io[comp][parseInt(idx)]);
+    });
+  });
+  tbody.querySelectorAll('[data-io-del]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const [comp,idx]=btn.dataset.ioDel.split('|');
+      const entry=DB.io[comp][parseInt(idx)];
+      if(!confirm(`Delete "${entry.desc}" from ${comp}?`)) return;
+      DB.io[comp].splice(parseInt(idx),1);
+      saveAll(); renderIoDb(); renderSubLocations();
+      toast('IO description deleted.','error');
+    });
+  });
+}
+
+function openIoModal(comp, idx, entry) {
+  const isEdit=entry!==null&&entry!==undefined;
+  const compOptions=Object.keys(DB.io).map(c=>`<option value="${c}" ${c===comp?'selected':''}>${c}</option>`).join('');
+  const body=`
+    <div class="form-row">
+      <div class="form-group"><label>Component</label>
+        <select class="form-control" id="m-comp">${compOptions}
+          <option value="__new__">+ New Component…</option>
+        </select>
+      </div>
+      <div class="form-group" id="m-newcomp-wrap" style="display:none;"><label>New Component Name</label>
+        <input class="form-control" id="m-newcomp" placeholder="e.g. FCU"/>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group" style="flex:2;"><label>Description</label>
+        <input class="form-control" id="m-desc" value="${isEdit?(entry.desc||''):''}"/></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>DI</label><input class="form-control" id="m-di" type="number" min="0" max="1" value="${isEdit?entry.DI:0}"/></div>
+      <div class="form-group"><label>DO</label><input class="form-control" id="m-do" type="number" min="0" max="1" value="${isEdit?entry.DO:0}"/></div>
+      <div class="form-group"><label>AI</label><input class="form-control" id="m-ai" type="number" min="0" max="1" value="${isEdit?entry.AI:0}"/></div>
+      <div class="form-group"><label>AO</label><input class="form-control" id="m-ao" type="number" min="0" max="1" value="${isEdit?entry.AO:0}"/></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Conclus</label>
+        <select class="form-control" id="m-conclus">
+          <option value="">—</option>
+          ${['DI','DO','AI','AO'].map(v=>`<option ${(entry&&entry.conclus===v)?'selected':''}>${v}</option>`).join('')}
+        </select>
+      </div>
+      <div class="form-group" style="flex:2;"><label>Remarks</label>
+        <input class="form-control" id="m-remark" value="${isEdit?(entry.remark||''):''}"/></div>
+    </div>`;
+
+  openModal(isEdit?'Edit IO Description':'Add IO Description', body, () => {
+    let c=document.getElementById('m-comp').value;
+    if(c==='__new__'){
+      c=document.getElementById('m-newcomp').value.trim();
+      if(!c){toast('Enter component name.','error');return;}
+      if(!DB.io[c]) DB.io[c]=[];
+    }
+    const desc=document.getElementById('m-desc').value.trim();
+    if(!desc){toast('Enter a description.','error');return;}
+    const newEntry={
+      desc,
+      DI:parseInt(document.getElementById('m-di').value)||0,
+      DO:parseInt(document.getElementById('m-do').value)||0,
+      AI:parseInt(document.getElementById('m-ai').value)||0,
+      AO:parseInt(document.getElementById('m-ao').value)||0,
+      conclus:document.getElementById('m-conclus').value,
+      remark:document.getElementById('m-remark').value.trim()
+    };
+    if(!DB.io[c]) DB.io[c]=[];
+    if(isEdit && comp===c) DB.io[comp][idx]=newEntry;
+    else DB.io[c].push(newEntry);
+    saveAll(); closeModal(); renderIoDb();
+    // Refresh component options in filter
+    const fc=document.getElementById('ioFilterComp');
+    fc.innerHTML='<option value="">All Components</option>'+Object.keys(DB.io).map(k=>`<option>${k}</option>`).join('');
+    toast(isEdit?'IO description updated.':'IO description added.','success');
+  });
+
+  // Show/hide new comp field
+  setTimeout(()=>{
+    const sel=document.getElementById('m-comp');
+    const wrap=document.getElementById('m-newcomp-wrap');
+    sel.addEventListener('change',()=>{ wrap.style.display=sel.value==='__new__'?'flex':'none'; });
+  },50);
+}
+
+function exportIoDb() {
+  const wb=XLSX.utils.book_new();
+  const data=[['Component','Description','DI','DO','AI','AO','Conclus','Remarks']];
+  Object.entries(DB.io).forEach(([comp,entries])=>{
+    entries.forEach(e=>data.push([comp,e.desc,e.DI,e.DO,e.AI,e.AO,e.conclus||'',e.remark||'']));
+  });
+  const ws=XLSX.utils.aoa_to_sheet(data);
+  ws['!cols']=[{wch:16},{wch:40},{wch:5},{wch:5},{wch:5},{wch:5},{wch:9},{wch:30}];
+  XLSX.utils.book_append_sheet(wb,ws,'IO Descriptions');
+  XLSX.writeFile(wb,`IO_Descriptions_${new Date().toISOString().slice(0,10)}.xlsx`);
+  toast('IO Descriptions exported!','success');
+}
+
+// ── CONTROLLERS ──────────────────────────────────────────
+document.getElementById('addCtrlDbBtn').addEventListener('click', ()=>openCtrlModal(null,null));
+document.getElementById('exportCtrlDbBtn').addEventListener('click', exportCtrlDb);
+
+function renderCtrlDb() {
+  const tbody=document.getElementById('ctrlDbTbody');
+  tbody.innerHTML='';
+  DB.controllers.forEach((c,i)=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML=`
+      <td class="mono">${i+1}</td>
+      <td class="mono text-ac">${c.model}</td>
+      <td class="mono">${c.DI}</td><td class="mono">${c.DO}</td><td class="mono">${c.UIO}</td>
+      <td class="mono">${c.extIO}</td><td class="mono">${c.SFT}</td>
+      <td class="mono" style="color:var(--warn);">${c.maxPwr}</td>
+      <td style="font-size:.82rem;color:var(--ts);">${c.desc||''}</td>
+      <td><div class="row-actions">
+        <button class="act-btn edit" data-ctrl-edit="${i}">✏</button>
+        <button class="act-btn del" data-ctrl-del="${i}">🗑</button>
+      </div></td>`;
+    tbody.appendChild(tr);
+  });
+  tbody.querySelectorAll('[data-ctrl-edit]').forEach(btn=>{
+    btn.addEventListener('click',()=>openCtrlModal(parseInt(btn.dataset.ctrlEdit),DB.controllers[parseInt(btn.dataset.ctrlEdit)]));
+  });
+  tbody.querySelectorAll('[data-ctrl-del]').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const i=parseInt(btn.dataset.ctrlDel);
+      if(!confirm(`Delete controller "${DB.controllers[i].model}"?`)) return;
+      DB.controllers.splice(i,1);saveAll();renderCtrlDb();
+      toast('Controller deleted.','error');
+    });
+  });
+}
+
+function openCtrlModal(idx, ctrl) {
+  const isEdit=ctrl!==null&&ctrl!==undefined;
+  const body=`
+    <div class="form-row">
+      <div class="form-group"><label>Model Name</label><input class="form-control" id="cm-model" value="${isEdit?ctrl.model:''}"/></div>
+      <div class="form-group" style="flex:2;"><label>Description</label><input class="form-control" id="cm-desc" value="${isEdit?(ctrl.desc||''):''}"/></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Onboard DI</label><input class="form-control" id="cm-di" type="number" min="0" value="${isEdit?ctrl.DI:0}"/></div>
+      <div class="form-group"><label>Onboard DO</label><input class="form-control" id="cm-do" type="number" min="0" value="${isEdit?ctrl.DO:0}"/></div>
+      <div class="form-group"><label>Onboard UIO</label><input class="form-control" id="cm-uio" type="number" min="0" value="${isEdit?ctrl.UIO:0}"/></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Extendable IO</label><input class="form-control" id="cm-ext" type="number" min="0" value="${isEdit?ctrl.extIO:0}"/></div>
+      <div class="form-group"><label>Soft Points (SFT)</label><input class="form-control" id="cm-sft" type="number" min="0" value="${isEdit?ctrl.SFT:0}"/></div>
+      <div class="form-group"><label>Max Bus Power (mA)</label><input class="form-control" id="cm-pwr" type="number" min="0" value="${isEdit?ctrl.maxPwr:300}"/></div>
+    </div>`;
+  openModal(isEdit?'Edit Controller':'Add Controller', body, ()=>{
+    const model=document.getElementById('cm-model').value.trim();
+    if(!model){toast('Enter a model name.','error');return;}
+    const newCtrl={
+      model,desc:document.getElementById('cm-desc').value.trim(),
+      DI:parseInt(document.getElementById('cm-di').value)||0,
+      DO:parseInt(document.getElementById('cm-do').value)||0,
+      UIO:parseInt(document.getElementById('cm-uio').value)||0,
+      extIO:parseInt(document.getElementById('cm-ext').value)||0,
+      SFT:parseInt(document.getElementById('cm-sft').value)||0,
+      maxPwr:parseInt(document.getElementById('cm-pwr').value)||300
+    };
+    if(isEdit) DB.controllers[idx]=newCtrl;
+    else DB.controllers.push(newCtrl);
+    saveAll();closeModal();renderCtrlDb();
+    toast(isEdit?'Controller updated.':'Controller added.','success');
+  });
+}
+
+function exportCtrlDb() {
+  const wb=XLSX.utils.book_new();
+  const data=[['Model','DI','DO','UIO','Extendable IO','SFT','Max Bus Power (mA)','Description']];
+  DB.controllers.forEach(c=>data.push([c.model,c.DI,c.DO,c.UIO,c.extIO,c.SFT,c.maxPwr,c.desc||'']));
+  const ws=XLSX.utils.aoa_to_sheet(data);
+  ws['!cols']=[{wch:20},{wch:6},{wch:6},{wch:6},{wch:14},{wch:8},{wch:18},{wch:40}];
+  XLSX.utils.book_append_sheet(wb,ws,'Controllers');
+  XLSX.writeFile(wb,`Controllers_${new Date().toISOString().slice(0,10)}.xlsx`);
+  toast('Controllers exported!','success');
+}
+
+// ── TXM MODULES ──────────────────────────────────────────
+document.getElementById('addTxmBtn').addEventListener('click',()=>openTxmModal(null,null));
+document.getElementById('exportTxmBtn').addEventListener('click',exportTxmDb);
+
+function renderTxmDb() {
+  const tbody=document.getElementById('txmDbTbody');
+  tbody.innerHTML='';
+  Object.entries(DB.txm).forEach(([name,m],i)=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML=`
+      <td class="mono">${i+1}</td>
+      <td class="mono text-ac">${name}</td>
+      <td class="mono">${m.DI}</td><td class="mono">${m.DO}</td>
+      <td class="mono">${m.AI}</td><td class="mono">${m.AO}</td>
+      <td class="mono">${m.UIO}</td><td class="mono">${m.XIO}</td>
+      <td class="mono" style="color:var(--warn);">${m.power}</td>
+      <td class="mono">${m.costRank}</td>
+      <td><span class="chip">${m.type}</span></td>
+      <td><div class="row-actions">
+        <button class="act-btn edit" data-txm-edit="${name}">✏</button>
+        <button class="act-btn del" data-txm-del="${name}">🗑</button>
+      </div></td>`;
+    tbody.appendChild(tr);
+  });
+  tbody.querySelectorAll('[data-txm-edit]').forEach(btn=>{
+    btn.addEventListener('click',()=>openTxmModal(btn.dataset.txmEdit,DB.txm[btn.dataset.txmEdit]));
+  });
+  tbody.querySelectorAll('[data-txm-del]').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      if(!confirm(`Delete TXM module "${btn.dataset.txmDel}"?`)) return;
+      delete DB.txm[btn.dataset.txmDel];saveAll();renderTxmDb();
+      toast('TXM module deleted.','error');
+    });
+  });
+}
+
+function openTxmModal(name, m) {
+  const isEdit=m!==null&&m!==undefined;
+  const types=['DI','DO','UIO','XIO','HYBRID','AI','AO'];
+  const body=`
+    <div class="form-row">
+      <div class="form-group"><label>Module Name</label><input class="form-control" id="tm-name" value="${isEdit?name:''}" ${isEdit?'readonly':''}/></div>
+      <div class="form-group"><label>Type</label>
+        <select class="form-control" id="tm-type">${types.map(t=>`<option ${isEdit&&m.type===t?'selected':''}>${t}</option>`).join('')}</select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>DI</label><input class="form-control" id="tm-di" type="number" min="0" value="${isEdit?m.DI:0}"/></div>
+      <div class="form-group"><label>DO</label><input class="form-control" id="tm-do" type="number" min="0" value="${isEdit?m.DO:0}"/></div>
+      <div class="form-group"><label>AI</label><input class="form-control" id="tm-ai" type="number" min="0" value="${isEdit?m.AI:0}"/></div>
+      <div class="form-group"><label>AO</label><input class="form-control" id="tm-ao" type="number" min="0" value="${isEdit?m.AO:0}"/></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>UIO</label><input class="form-control" id="tm-uio" type="number" min="0" value="${isEdit?m.UIO:0}"/></div>
+      <div class="form-group"><label>XIO</label><input class="form-control" id="tm-xio" type="number" min="0" value="${isEdit?m.XIO:0}"/></div>
+      <div class="form-group"><label>Power (mA)</label><input class="form-control" id="tm-pwr" type="number" min="0" value="${isEdit?m.power:0}"/></div>
+      <div class="form-group"><label>Cost Rank</label><input class="form-control" id="tm-rank" type="number" min="1" value="${isEdit?m.costRank:1}"/></div>
+    </div>`;
+  openModal(isEdit?`Edit ${name}`:'Add TXM Module', body, ()=>{
+    const n=document.getElementById('tm-name').value.trim();
+    if(!n){toast('Enter module name.','error');return;}
+    DB.txm[n]={
+      DI:parseInt(document.getElementById('tm-di').value)||0,
+      DO:parseInt(document.getElementById('tm-do').value)||0,
+      AI:parseInt(document.getElementById('tm-ai').value)||0,
+      AO:parseInt(document.getElementById('tm-ao').value)||0,
+      UIO:parseInt(document.getElementById('tm-uio').value)||0,
+      XIO:parseInt(document.getElementById('tm-xio').value)||0,
+      power:parseInt(document.getElementById('tm-pwr').value)||0,
+      costRank:parseInt(document.getElementById('tm-rank').value)||1,
+      type:document.getElementById('tm-type').value
+    };
+    saveAll();closeModal();renderTxmDb();
+    toast(isEdit?'TXM module updated.':'TXM module added.','success');
+  });
+}
+
+function exportTxmDb() {
+  const wb=XLSX.utils.book_new();
+  const data=[['Module','DI','DO','AI','AO','UIO','XIO','Power (mA)','Cost Rank','Type']];
+  Object.entries(DB.txm).forEach(([name,m])=>data.push([name,m.DI,m.DO,m.AI,m.AO,m.UIO,m.XIO,m.power,m.costRank,m.type]));
+  const ws=XLSX.utils.aoa_to_sheet(data);
+  ws['!cols']=[{wch:14},{wch:5},{wch:5},{wch:5},{wch:5},{wch:5},{wch:5},{wch:12},{wch:10},{wch:10}];
+  XLSX.utils.book_append_sheet(wb,ws,'TXM Modules');
+  XLSX.writeFile(wb,`TXM_Modules_${new Date().toISOString().slice(0,10)}.xlsx`);
+  toast('TXM Modules exported!','success');
+}
+
+// ============================================================
+// IMPORT FROM EXCEL
+// ============================================================
+document.getElementById('importFileBtn').addEventListener('click',()=>document.getElementById('importFileInput').click());
+document.getElementById('importFileInput').addEventListener('change', handleImport);
+document.getElementById('dlTemplateBtn').addEventListener('click', downloadTemplate);
+
+function downloadTemplate() {
+  const type=document.getElementById('importType').value;
+  const wb=XLSX.utils.book_new();
+  let data,name;
+  if(type==='io'){
+    data=[['Component','Description','DI','DO','AI','AO','Conclus','Remarks'],
+          ['AHU','Sample Point Name',1,0,0,0,'DI','Potential free contact']];
+    name='IO_Descriptions_Template';
+  } else if(type==='ctrl'){
+    data=[['Model','DI','DO','UIO','Extendable IO','SFT','Max Bus Power (mA)','Description'],
+          ['PXC_NEW',16,4,8,50,200,300,'Sample controller']];
+    name='Controllers_Template';
+  } else {
+    data=[['Module','DI','DO','AI','AO','UIO','XIO','Power (mA)','Cost Rank','Type'],
+          ['TXM1.NEW',8,0,0,0,0,0,55,2,'DI']];
+    name='TXM_Modules_Template';
+  }
+  const ws=XLSX.utils.aoa_to_sheet(data);
+  XLSX.utils.book_append_sheet(wb,ws,'Template');
+  XLSX.writeFile(wb,`${name}.xlsx`);
+  toast('Template downloaded!','success');
+}
+
+function handleImport(e) {
+  const file=e.target.files[0];
+  if(!file) return;
+  const reader=new FileReader();
+  reader.onload=ev=>{
+    const wb=XLSX.read(ev.target.result,{type:'binary'});
+    const ws=wb.Sheets[wb.SheetNames[0]];
+    const rows=XLSX.utils.sheet_to_json(ws,{header:1}).filter(r=>r.some(c=>c!==''&&c!==undefined));
+    if(rows.length<2){toast('File appears empty.','error');return;}
+    const headers=rows[0].map(h=>String(h).trim());
+    const data=rows.slice(1);
+    const type=document.getElementById('importType').value;
+    const mode=document.getElementById('importMode').value;
+    showImportPreview(type, headers, data, mode);
+  };
+  reader.readAsBinaryString(file);
+  e.target.value='';
+}
+
+function showImportPreview(type,headers,data,mode) {
+  const pv=document.getElementById('importPreview');
+  pv.style.display='block';
+  const maxPreview=Math.min(data.length,5);
+  const previewRows=data.slice(0,maxPreview).map(r=>`<tr>${r.map(c=>`<td style="padding:6px 10px;border-bottom:1px solid var(--br);font-size:.8rem;">${c||''}</td>`).join('')}</tr>`).join('');
+  pv.innerHTML=`
+    <div class="card" style="margin-bottom:0;">
+      <div class="card-title"><span class="title-left">Import Preview — ${data.length} row(s)</span></div>
+      <p class="text-muted" style="margin-bottom:12px;">Mode: <strong style="color:var(--ac);">${mode==='replace'?'Replace all':'Append'}</strong> — Showing first ${maxPreview} rows:</p>
+      <div class="table-wrap" style="margin-bottom:14px;">
+        <table><thead><tr>${headers.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${previewRows}</tbody></table>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="confirmImportBtn">✓ Confirm Import</button>
+        <button class="btn btn-danger btn-sm" id="cancelImportBtn">✕ Cancel</button>
+      </div>
+    </div>`;
+  document.getElementById('cancelImportBtn').addEventListener('click',()=>{pv.style.display='none';pv.innerHTML='';});
+  document.getElementById('confirmImportBtn').addEventListener('click',()=>{
+    let count=0;
+    if(type==='io'){
+      // Expected cols: Component, Description, DI, DO, AI, AO, Conclus, Remarks
+      const ci=h=>headers.findIndex(x=>x.toLowerCase().includes(h));
+      const cComp=ci('comp'),cDesc=ci('desc'),cDI=ci('di'),cDO=ci('do'),cAI=ci('ai'),cAO=ci('ao'),cConc=ci('concl'),cRem=ci('rem');
+      if(mode==='replace') Object.keys(DB.io).forEach(k=>DB.io[k]=[]);
+      data.forEach(row=>{
+        if(!row[cComp]||!row[cDesc]) return;
+        const comp=String(row[cComp]).trim();
+        if(!DB.io[comp]) DB.io[comp]=[];
+        DB.io[comp].push({
+          desc:String(row[cDesc]).trim(),
+          DI:parseInt(row[cDI])||0,DO:parseInt(row[cDO])||0,
+          AI:parseInt(row[cAI])||0,AO:parseInt(row[cAO])||0,
+          conclus:cConc>=0?(row[cConc]||''):'',
+          remark:cRem>=0?(row[cRem]||''):''
+        }); count++;
+      });
+      renderIoDb();
+    } else if(type==='ctrl'){
+      const ci=h=>headers.findIndex(x=>x.toLowerCase().includes(h));
+      if(mode==='replace') DB.controllers=[];
+      data.forEach(row=>{
+        if(!row[0]) return;
+        DB.controllers.push({
+          model:String(row[ci('model')]||row[0]).trim(),
+          DI:parseInt(row[ci('di')])||0,DO:parseInt(row[ci('do')])||0,
+          UIO:parseInt(row[ci('uio')])||0,extIO:parseInt(row[ci('ext')]||row[ci('extend')])||0,
+          SFT:parseInt(row[ci('sft')])||0,maxPwr:parseInt(row[ci('power')]||row[ci('bus')])||300,
+          desc:String(row[ci('desc')]||'').trim()
+        }); count++;
+      });
+      renderCtrlDb();
+    } else {
+      const ci=h=>headers.findIndex(x=>x.toLowerCase().includes(h));
+      if(mode==='replace') DB.txm={};
+      data.forEach(row=>{
+        if(!row[0]) return;
+        const nm=String(row[0]).trim();
+        DB.txm[nm]={
+          DI:parseInt(row[ci('di')])||0,DO:parseInt(row[ci('do')])||0,
+          AI:parseInt(row[ci('ai')])||0,AO:parseInt(row[ci('ao')])||0,
+          UIO:parseInt(row[ci('uio')])||0,XIO:parseInt(row[ci('xio')])||0,
+          power:parseInt(row[ci('power')])||0,
+          costRank:parseInt(row[ci('rank')]||row[ci('cost')])||1,
+          type:String(row[ci('type')]||'DI').trim()
+        }; count++;
+      });
+      renderTxmDb();
+    }
+    saveAll(); pv.style.display='none'; pv.innerHTML='';
+    toast(`${count} records imported successfully!`,'success');
+  });
+}
+
+// ============================================================
+// PWA INSTALL BUTTON
+// ============================================================
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt', e=>{
+  e.preventDefault(); deferredPrompt=e;
+  document.getElementById('installBtn').classList.add('show');
+});
+window.addEventListener('appinstalled',()=>{
+  document.getElementById('installBtn').classList.remove('show');
+  toast('BMS Suite installed successfully!','success');
+});
+document.getElementById('installBtn').addEventListener('click', async ()=>{
+  if(!deferredPrompt) {
+    toast('Installation: Open in Chrome/Edge on Android or desktop, then use browser menu → "Install app"','info');
+    return;
+  }
+  deferredPrompt.prompt();
+  const {outcome}=await deferredPrompt.userChoice;
+  if(outcome==='accepted'){toast('Installing BMS Suite…','success');}
+  deferredPrompt=null;
+  document.getElementById('installBtn').classList.remove('show');
+});
+
+// ============================================================
+// SERVICE WORKER
+// ============================================================
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('./service-worker.js')
+    .then(()=>console.log('SW registered'))
+    .catch(e=>console.warn('SW:',e));
+}
+
+// ============================================================
+// INIT
+// ============================================================
+initState();
+// Restore mode button
+document.querySelectorAll('.mode-btn').forEach(b=>{
+  if(b.dataset.mode===state.mode) b.classList.add('active',state.mode==='engineering'?'eng':'cost');
+  else b.classList.remove('active','eng','cost');
+});
+// Restore comp filter options from DB
+const fc=document.getElementById('ioFilterComp');
+fc.innerHTML='<option value="">All Components</option>'+Object.keys(DB.io).map(k=>`<option>${k}</option>`).join('');
+renderAll();
+
+
+</script>
+
+</body>
+</html>
